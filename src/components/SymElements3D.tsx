@@ -55,7 +55,7 @@ function explain(c: ElClass, e: SymEl): { head: string; body: string } {
 
 type Item = { el: SymEl; cls: string; obj: THREE.Object3D; mats: THREE.Material[]; base: number[]; lbl: CSS2DObject };
 
-export function SymElements3D({ sg }: { sg: SpaceGroupEntry }) {
+export function SymElements3D({ sg, focusSymbol }: { sg: SpaceGroupEntry; focusSymbol?: string }) {
   const { mountRef, ctx } = useScene(7.2);
   const cell = HOLOHEDRIES[sg.holohedry].defaultCell;
   const basis = useMemo(() => buildCellBasis(cell), [cell]);
@@ -75,7 +75,19 @@ export function SymElements3D({ sg }: { sg: SpaceGroupEntry }) {
   focusRef.current = focus;
   const t0 = useRef(0);
 
-  useEffect(() => { setFocus(0); t0.current = performance.now(); }, [sg.number]);
+  useEffect(() => {
+    if (focusSymbol) {
+      const idx = classes.findIndex((c) => c.symbol === focusSymbol);
+      if (idx >= 0) {
+        setFocus(idx);
+        setTour(false);
+        t0.current = performance.now();
+        return;
+      }
+    }
+    setFocus(0);
+    t0.current = performance.now();
+  }, [sg.number, focusSymbol, classes]);
 
   const A = useMemo(() => {
     const m = new THREE.Matrix3().set(basis.aVec[0], basis.bVec[0], basis.cVec[0], basis.aVec[1], basis.bVec[1], basis.cVec[1], basis.aVec[2], basis.bVec[2], basis.cVec[2]);

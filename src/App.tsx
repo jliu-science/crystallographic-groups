@@ -12,21 +12,25 @@ import { ReciprocalLayer, type Slice } from './components/ReciprocalLayer.tsx';
 import { RealSpace } from './components/RealSpace.tsx';
 import { LabPage } from './pages/LabPage.tsx';
 import { AtlasPage } from './pages/AtlasPage.tsx';
+import { ElementsPage } from './pages/ElementsPage.tsx';
 
-type Route = 'home' | 'idea' | 'symmetry' | 'lab' | 'lab4' | 'atlas3' | 'strategy' | 'atlas' | 'symmetry5';
-const ROUTES: Route[] = ['home', 'idea', 'symmetry', 'lab', 'lab4', 'atlas3', 'strategy', 'atlas', 'symmetry5'];
+type Route = 'home' | 'elements' | 'idea' | 'symmetry' | 'lab' | 'lab4' | 'atlas3' | 'strategy' | 'atlas' | 'symmetry5';
+const ROUTES: Route[] = ['home', 'elements', 'idea', 'symmetry', 'lab', 'lab4', 'atlas3', 'strategy', 'atlas', 'symmetry5'];
 
-function parseHash(): { route: Route; sg?: number } {
+function parseHash(): { route: Route; sg?: number; el?: string } {
   const h = window.location.hash.replace(/^#\/?/, '');
   const [path, query] = h.split('?');
   const route = (ROUTES.includes(path as Route) ? path : 'home') as Route;
-  const sg = query ? Number(new URLSearchParams(query).get('sg')) : undefined;
-  return { route, sg: sg && sg >= 1 && sg <= 230 ? sg : undefined };
+  const params = query ? new URLSearchParams(query) : null;
+  const sg = params ? Number(params.get('sg')) : undefined;
+  const el = params?.get('el') ?? undefined;
+  return { route, sg: sg && sg >= 1 && sg <= 230 ? sg : undefined, el };
 }
 
 export default function App() {
   const first = EXAMPLES[0];
   const [route, setRoute] = useState<Route>(() => parseHash().route);
+  const [elParam, setElParam] = useState<string | undefined>(() => parseHash().el);
   const [sg, setSgState] = useState<SpaceGroupEntry>(() => SPACE_GROUP_BY_NUMBER.get(parseHash().sg ?? first.sg)!);
   const [motif, setMotif] = useState<MotifMode>(first.motif);
   const [wyckoff, setWyckoff] = useState<Vec3>(first.wyckoff);
@@ -40,6 +44,7 @@ export default function App() {
     const on = () => {
       const p = parseHash();
       setRoute(p.route);
+      setElParam(p.el);
       if (p.sg) setSgState(SPACE_GROUP_BY_NUMBER.get(p.sg)!);
       window.scrollTo(0, 0);
     };
@@ -49,6 +54,7 @@ export default function App() {
 
   const setSg = (s: SpaceGroupEntry) => {
     setSgState(s);
+    setElParam(undefined);
     if (motif === 'bare') setMotif('chiral');
     setHoverOp(null);
   };
@@ -66,6 +72,8 @@ export default function App() {
   const atoms = useMemo(() => buildUnitCellAtoms(sg, motif, wyckoff, 1, elems, radiation), [sg, motif, wyckoff, elems, radiation]);
 
   switch (route) {
+    case 'elements':
+      return <ElementsPage setSg={setSg} initialElement={elParam} />;
     case 'idea':
       return <BackgroundPage sg={sg} setSg={setSg} loadExample={loadExample} />;
     case 'symmetry':
@@ -82,7 +90,7 @@ export default function App() {
       );
     case 'atlas':
     case 'atlas3':
-      return <AtlasPage sg={sg} setSg={setSg} variant="sun" />;
+      return <AtlasPage sg={sg} setSg={setSg} variant="sun" focusElement={elParam} />;
     default:
       return <BoldHome />;
   }

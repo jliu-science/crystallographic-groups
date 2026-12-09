@@ -27,7 +27,7 @@ const FILTERS: { k: Filter; label: string; test: (s: SpaceGroupEntry) => boolean
 ];
 
 /** The 230 space-group types as one field, laid out like a table of the elements: system → point group → space groups. */
-export function AtlasPage({ sg, setSg, variant = 'table' }: { sg: SpaceGroupEntry; setSg: (s: SpaceGroupEntry) => void; variant?: 'table' | 'sun' }) {
+export function AtlasPage({ sg, setSg, variant = 'table', focusElement }: { sg: SpaceGroupEntry; setSg: (s: SpaceGroupEntry) => void; variant?: 'table' | 'sun'; focusElement?: string }) {
   const [hover, setHover] = useState<SpaceGroupEntry | null>(null);
   const [filter, setFilter] = useState<Filter>('none');
   const [q, setQ] = useState('');
@@ -35,6 +35,11 @@ export function AtlasPage({ sg, setSg, variant = 'table' }: { sg: SpaceGroupEntr
   // the 3D cell follows the ring under the pointer, but only once the pointer rests (building a cubic cell is not free)
   const [show3d, setShow3d] = useState(show);
   useEffect(() => { const id = setTimeout(() => setShow3d(show), hover ? 180 : 0); return () => clearTimeout(id); }, [show, hover]);
+  // apply a deep-linked element highlight once on arrival, without re-triggering on hover leave
+  const [pinEl, setPinEl] = useState<string | undefined>(focusElement);
+  useEffect(() => { setPinEl(focusElement); }, [focusElement, sg.number]);
+  const handleHover = (s: SpaceGroupEntry | null) => { if (s && pinEl) setPinEl(undefined); setHover(s); };
+  const handlePick = (s: SpaceGroupEntry) => { setPinEl(undefined); setSg(s); };
 
   const tree = useMemo(() => SYSTEMS.map((sys) => {
     const sgs = SPACE_GROUPS_230.filter((s) => s.crystalSystem === sys);
@@ -86,9 +91,9 @@ export function AtlasPage({ sg, setSg, variant = 'table' }: { sg: SpaceGroupEntr
       {variant === 'sun' ? (
         <div className="ax-field ax-sunf ax-duo">
           <div className="ax-sunw" onMouseLeave={() => setHover(null)}>
-            <Sunburst cur={sg} show={show} lit={lit} filtered={!!(f || ql)} onHover={setHover} onPick={setSg} />
+            <Sunburst cur={sg} show={show} lit={lit} filtered={!!(f || ql)} onHover={handleHover} onPick={handlePick} />
           </div>
-          <SymElements3D sg={show3d} />
+          <SymElements3D sg={show3d} focusSymbol={pinEl} />
         </div>
       ) : (
       <div className="ax-field" onMouseLeave={() => setHover(null)}><div className="ax-cols">
