@@ -212,7 +212,7 @@ export function ElementsPage({
           {/* Left: ITA periodic table of symmetry elements */}
           <div className="elx-table">
             <div className="elx-thead">
-              <span className="sx-k">ITA Vol. A · Graphical symbols</span>
+              <span className="sx-k">Symbols after ITA Vol. A (schematic)</span>
               <span className="elx-tcount">{SYMMETRY_ELEMENTS.length} elements</span>
             </div>
             <div className="elx-groups">
@@ -275,7 +275,7 @@ export function ElementsPage({
                 <p>One isolated symmetry element acting step by step on a chiral test molecule.</p>
                 <dl>
                   <dt>Copy 0 (white)</dt><dd>The starting right-handed molecule (R). Its three coloured arms have different lengths so any mirror flip is immediately visible.</dd>
-                  <dt>Mirrored hand (L)</dt><dd>After a reflection, inversion, glide or rotoinversion, the molecule’s core turns blue-slate and its label switches from R to L.</dd>
+                  <dt>Mirrored hand (L)</dt><dd>After an odd number of improper steps (reflection, inversion, glide or rotoinversion), the molecule’s core turns blue-slate and its label switches from R to L. An even number brings it back to R.</dd>
                   <dt>Apply again</dt><dd>Applies the exact same operation one more time, leaving every earlier copy behind so you can watch the full orbit close (or climb +1 lattice repeat T).</dd>
                   <dt>Lattice repeat T</dt><dd>For screw axes, blue rings mark 0 and 1 T (up to 3 T for 6₃). A screw closes only modulo T — proving why screws cannot exist in isolated molecules.</dd>
                   <dt>View</dt><dd>Drag to orbit, scroll to zoom. Click any example space group on the right to see this element inside a full 3D unit cell.</dd>
@@ -315,7 +315,7 @@ export function ElementsPage({
               <button className="elx-btn" onClick={handleReset}>Reset</button>
               <span className="elx-hand-pill">
                 <i className="hr" /> R (start)
-                {spec.det < 0 && <><i className="hl" /> L (inverted)</>}
+                {spec.det < 0 && <><i className="hl" /> L (mirror image)</>}
               </span>
             </div>
           </section>
