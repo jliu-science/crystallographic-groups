@@ -91,7 +91,7 @@ a.sd-card:hover, a.sd-card:focus-visible { border-color: rgba(20,21,24,.35); tra
 @media (max-width: 420px) { .sd-trigger .sd-label { display: none; } }
 @media (prefers-reduced-motion: reduce) { .sd-drawer, .sd-trigger .sd-caret, .sd-card { transition: none; } }`;
 
-  return function mount(header: HTMLElement, after: Element): () => void {
+  return function mount(header: HTMLElement, after: Element, host: HTMLElement = header): () => void {
     const total = VOLUMES.length;
     const cur = VOLUMES[CURRENT_VOLUME - 1];
 
@@ -130,7 +130,7 @@ a.sd-card:hover, a.sd-card:focus-visible { border-color: rgba(20,21,24,.35); tra
     drawer.setAttribute('aria-label', SUITE);
     drawer.innerHTML = `<div class="sd-clip"><div class="sd-scroll"><div class="sd-inner"><div class="sd-head"><span class="sd-suite">${SUITE.replace(/&/g, '&amp;')}</span>
       <button type="button" class="sd-close">Esc to close</button></div><ul class="sd-grid">${grid}</ul></div></div></div>`;
-    header.append(drawer);
+    host.append(drawer);   // host sits in the page flow under the top bar, so the open drawer pushes the page down
     drawer.inert = true;
 
     const focusables = () => [...drawer.querySelectorAll('a, button')];
