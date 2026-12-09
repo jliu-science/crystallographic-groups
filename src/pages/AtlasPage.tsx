@@ -1,12 +1,13 @@
 import { pc, pcRGB } from '../lib/palette.ts';
 import { More } from '../components/More.tsx';
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ob, obs } from '../lib/ob.tsx';
 import { HOLOHEDRIES, LAUE_GROUPS, POINT_GROUPS } from '../crystallography/iucrHierarchy.ts';
 import { SPACE_GROUPS_230, SPACE_GROUP_BY_NUMBER } from '../crystallography/spaceGroups230.ts';
 import type { CrystalSystem, PointGroupSymbol, SpaceGroupEntry } from '../crystallography/types.ts';
 import { groupModel, SYSTEM_EN } from '../lib/model.ts';
 import { COPYRIGHT } from '../components/SimShell.tsx';
+import { SymElements3D } from '../components/SymElements3D.tsx';
 
 const SYSTEMS: CrystalSystem[] = ['triclinic', 'monoclinic', 'orthorhombic', 'tetragonal', 'trigonal', 'hexagonal', 'cubic'];
 
@@ -31,6 +32,9 @@ export function AtlasPage({ sg, setSg, variant = 'table' }: { sg: SpaceGroupEntr
   const [filter, setFilter] = useState<Filter>('none');
   const [q, setQ] = useState('');
   const show = hover ?? sg;
+  // the 3D cell follows the ring under the pointer, but only once the pointer rests (building a cubic cell is not free)
+  const [show3d, setShow3d] = useState(show);
+  useEffect(() => { const id = setTimeout(() => setShow3d(show), hover ? 180 : 0); return () => clearTimeout(id); }, [show, hover]);
 
   const tree = useMemo(() => SYSTEMS.map((sys) => {
     const sgs = SPACE_GROUPS_230.filter((s) => s.crystalSystem === sys);
@@ -65,7 +69,7 @@ export function AtlasPage({ sg, setSg, variant = 'table' }: { sg: SpaceGroupEntr
       <header className="ax-top">
         <a className="lx-back" href="#/">← Home</a>
         <h1>The 230 space-group types</h1>
-        <p>{variant === 'sun' ? 'Centre out: crystal system → Laue group → point group → space group. Click a ring to keep it.' : 'Rows are point groups, blocks are crystal systems. Click a group to keep it.'}</p>
+        <p>{variant === 'sun' ? 'Centre out: crystal system → Laue group → point group → space group. Click a ring to keep it; the cell on the right shows where its symmetry elements sit.' : 'Rows are point groups, blocks are crystal systems. Click a group to keep it.'}</p>
         <div className="ax-tools">
           <input placeholder="Find: P21/c, 14, C2h…" value={q} onChange={(e) => setQ(e.target.value)} />
           <div className="ax-filters">
@@ -80,8 +84,11 @@ export function AtlasPage({ sg, setSg, variant = 'table' }: { sg: SpaceGroupEntr
       </header>
 
       {variant === 'sun' ? (
-        <div className="ax-field ax-sunf" onMouseLeave={() => setHover(null)}>
-          <Sunburst cur={sg} show={show} lit={lit} filtered={!!(f || ql)} onHover={setHover} onPick={setSg} />
+        <div className="ax-field ax-sunf ax-duo">
+          <div className="ax-sunw" onMouseLeave={() => setHover(null)}>
+            <Sunburst cur={sg} show={show} lit={lit} filtered={!!(f || ql)} onHover={setHover} onPick={setSg} />
+          </div>
+          <SymElements3D sg={show3d} />
         </div>
       ) : (
       <div className="ax-field" onMouseLeave={() => setHover(null)}><div className="ax-cols">

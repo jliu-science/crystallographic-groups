@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 /**
- * "Optical magnet" for 2D diffraction photos (joe 2026-12-07): the cursor becomes a crosshair, the spot nearest the
+ * "Optical magnet" for 2D diffraction photos (jie 2026-12-07): the cursor becomes a crosshair, the spot nearest the
  * pointer gets a thin glowing ring and its indices before any click, and the focus spot plays one quiet ripple
  * shortly after the page opens. Drawn inside the photo's own <svg>, so it works in any viewBox units.
  */

@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { pcRGB, pc } from '../lib/palette.ts';
 import { SPACE_GROUPS_230 } from '../crystallography/spaceGroups230.ts';
-// Bold home page (approved by joe 2026-12-06): live Ewald sweep on a canvas, scroll story H → L → P → G, then the simulator portals.
+// Bold home page (approved by jie 2026-12-06): live Ewald sweep on a canvas, scroll story H → L → P → G, then the simulator portals.
 // Generated from the standalone preview (scratch mock/bold.html); CSS is scoped under .bh.
 import { useEffect, useRef } from 'react';
 import { mountSuiteDrawer } from '../lib/suiteDrawer.ts';
@@ -133,7 +133,7 @@ const rgba=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
 function w(k,i){return Math.max(0,1-Math.abs(k-i))}
 let om=0,last=0,nrec=0;
 const yaw=-0.55,pit=0.38,cyw=Math.cos(yaw),syw=Math.sin(yaw);
-// hero scene: drifts on its own until the visitor grabs it, then follows the drag (joe 2026-12-07)
+// hero scene: drifts on its own until the visitor grabs it, then follows the drag (jie 2026-12-07)
 let userCtl=false,omS=0,pitS=0.38;
 // one renderer, two views: the big group scene (K = 1..4) and the small Ewald sweep in the menu (K = 0)
 function draw(c,Wd,Hd,ox,oy,S,Kv,dt,hits){
@@ -191,7 +191,7 @@ raf=requestAnimationFrame(frame);
   return () => { alive = false; cancelAnimationFrame(raf); window.removeEventListener('resize', rs); ro.disconnect(); window.removeEventListener('scroll', updK); };
 }
 
-// ---------- small live previews in the simulator entries (joe 2026-12-07) ----------
+// ---------- small live previews in the simulator entries (jie 2026-12-07) ----------
 function startThumbs(root) {
   const AMB = pc('#ffb547'), LAUE = pc('#4fdcaa'), PT = pc('#c99bff'), G = pc('#ff7a55'), INK = pc('#e6e9ed');
   const cvs = ['th-sym', 'th-lab', 'th-atlas'].map((id) => root.querySelector('#' + id));

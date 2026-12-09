@@ -312,7 +312,7 @@ html.look.look .ly-lut { display: none; }
 /* livelier mineral pigments for colour on the light chrome */
 
 /* ==========================================================================
-   4d daylight studio, site-wide (joe picked 4d, 2026-12-07)
+   4d daylight studio, site-wide (jie picked 4d, 2026-12-07)
    ========================================================================== */
 /* group letters */
 /* home */
@@ -443,7 +443,7 @@ html.look.look.look.look .bh #det { background: #0E1014 !important; border-color
 html.look.look.look.look .bh #det span { color: #9aa0aa !important; }
 
 /* =====================================================================
-   site look · museum-grade Swiss editorial (joe's spec, 2026-12-07)
+   site look · museum-grade Swiss editorial (jie's spec, 2026-12-07)
    ===================================================================== */
 /* 1. type: Inter for UI, Newsreader for narrative labels, IBM Plex Mono for indices and numbers */
 html.look {
@@ -597,7 +597,7 @@ html.look.look.look.look .bgx-insp .note { background: #f8f8f6 !important; color
 html.look.look.look.look .bgx-sg button { border-color: #c8c6be; color: #44474e; background: #fff; }
 html.look.look.look.look .bgx-sg select { background: #efeee9; border-color: #d5d4ce; color: #141518; color-scheme: light; }
 
-/* ---- final typesetting pass (joe 2026-12-07 22:11) ---- */
+/* ---- final typesetting pass (jie 2026-12-07 22:11) ---- */
 html.look.look.look.look .bh nav { background: #f8f8f6 !important; border-bottom: 1px solid #e2e1dc !important; }
 html.look.look.look.look .bh nav .bh-logo { font-family: var(--serif) !important; font-weight: 500 !important; font-size: 18px !important; letter-spacing: -0.015em !important; color: #141518 !important; }
 html.look.look.look.look .bh nav a:not(.star) { font-family: var(--sans) !important; font-weight: 400 !important; font-size: 14px !important; color: #44474e !important; }
@@ -620,10 +620,10 @@ html.look.look.look.look .bgx-insp .ax-chain b { font-size: 21px !important; }
 html.look.look.look.look .bgx-def h2 { font-size: 18px; margin-bottom: 4px; }
 html.look.look.look.look .bgx-def p { font-size: 13.5px; line-height: 1.5; margin-bottom: 6px; }
 html.look.look.look.look .bgx-insp svg { max-width: 170px !important; }
-/* home title, joe 22:13: smaller and lighter serif */
+/* home title, jie 22:13: smaller and lighter serif */
 html.look:not(#z) .bh .intro h1, html.look:not(#z) .bh .intro h1 * { font-family: var(--serif) !important; font-size: clamp(32px, 3vw, 40px) !important; font-weight: 400 !important; line-height: 1.12 !important; letter-spacing: -0.02em !important; }
 
-/* ---- inner-page bands as a two-layer instrument strip (joe 22:15) ---- */
+/* ---- inner-page bands as a two-layer instrument strip (jie 22:15) ---- */
 /* layer 1: back | page name ................ tools  (white, hairline)
    layer 2: space-group picker | group chain       (paper, stronger line) */
 html.look:not(#z) .sim-band { display: grid !important; grid-template-columns: auto minmax(0, 1fr); padding: 0 !important; gap: 0 !important; align-items: center; background: #f8f8f6 !important; border-bottom: 1px solid #c8c6be !important; }
@@ -671,7 +671,7 @@ html.look:not(#z) .sb-title .sb-tools + .sb-guide::before { content: ""; display
 html.look:not(#z) :is(.sb-sg, .lx-sg) .lx-sym { width: auto !important; min-width: 0 !important; flex: none !important; }
 html.look:not(#z) :is(.sb-sg, .lx-sg) { justify-content: flex-start !important; }
 html.look:not(#z) .lx-top > .lx-tl { gap: 0 !important; }
-/* ---- joe 22:23 home details (site look) ---- */
+/* ---- jie 22:23 home details (site look) ---- */
 html.look:not(#z) .bh .intro { align-self: start !important; justify-content: flex-start !important; }
 html.look:not(#z) .bh .gbar { display: none !important; }
 html.look:not(#z) .bh .simx b::after { content: "→" !important; margin-left: 6px; }
@@ -685,5 +685,74 @@ html.look:not(#z) .bh .stage .cap[data-g="2"] { --cm: #6cb8a6; }
 html.look:not(#z) .bh .stage .cap[data-g="3"] { --cm: #b399d4; }
 html.look:not(#z) .bh .stage .cap[data-g="4"] { --cm: #dc7b62; }
 html.look:not(#z) .orbit-hint { color: #c9ccd2; }
-/* home footer copyright: quiet grey (joe 2026-12-08) */
+/* home footer copyright: quiet grey (jie 2026-12-08) */
 html.look:not(#z) .bh footer, html.look:not(#z) .bh footer b { color: #8a8d93 !important; font-weight: 400 !important; }
+
+/* ---- space groups: rings + a cell with every symmetry element (jie 2026-12-09) ---- */
+html.look:not(#z) .ax-sunf.ax-duo { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); place-items: stretch; padding: 0 !important; overflow: hidden; }
+html.look:not(#z) .ax-duo .ax-sunw { display: grid; place-items: center; min-width: 0; min-height: 0; padding: 8px; }
+html.look:not(#z) .ax-duo .ax-sunsvg { max-height: calc(100vh - 190px); }
+html.look:not(#z) .sx { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: 1px solid #232730; padding: 16px 18px 14px; }
+html.look:not(#z) .sx-head { display: flex; align-items: baseline; gap: 12px; }
+html.look:not(#z) .sx-k { font: 500 11.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #9aa0aa; }
+html.look:not(#z) .sx-head b { margin-left: auto; font-size: 22px; font-weight: 600; color: #f0ede6; letter-spacing: -.01em; }
+html.look:not(#z) .sx-stage { position: relative; flex: 1 1 auto; min-height: 260px; margin: 4px -18px 0; }
+html.look:not(#z) .sx-stage .orbit-hint { top: auto; bottom: 10px; left: 18px; }
+html.look:not(#z) .sx-cap { min-height: 64px; display: flex; flex-direction: column; gap: 4px; padding: 10px 0 10px; border-top: 1px solid #232730; }
+html.look:not(#z) .sx-cap b { font-size: 15px; font-weight: 600; color: #f0ede6; }
+html.look:not(#z) .sx-cap span { font-size: 13.5px; line-height: 1.45; color: #c9cdd4; }
+html.look:not(#z) .sx-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+html.look:not(#z) .sx-chip, html.look:not(#z) .sx-tour { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 4px 7px; border: 1px solid #2c313b; border-radius: 999px; background: rgba(255,255,255,.025); color: #c9cdd4; font: 500 13px/1.2 var(--sans); cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
+html.look:not(#z) .sx-chip .s { font-size: 14px; font-weight: 600; color: #f0ede6; }
+html.look:not(#z) .sx-chip small { font: 11.5px var(--mono); color: #9aa0aa; }
+html.look:not(#z) .sx-chip:hover { border-color: #5d636e; }
+html.look:not(#z) .sx-chip.on.p { border-color: #b399d4; background: rgba(179,153,212,.12); }
+html.look:not(#z) .sx-chip.on.g { border-color: #dc7b62; background: rgba(220,123,98,.12); }
+html.look:not(#z) .sx-tour { margin-left: auto; padding: 4px 11px; color: #9aa0aa; }
+html.look:not(#z) .sx-tour.on { color: #d4a56a; border-color: rgba(212,165,106,.5); }
+html.look:not(#z) .sx-key { margin: 10px 0 0; font-size: 12px; color: #9aa0aa; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+html.look:not(#z) .sx-key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-left: 6px; }
+html.look:not(#z) .sx-key i:first-child { margin-left: 0; }
+html.look:not(#z) .sx-key .kp { background: #b399d4; } html.look:not(#z) .sx-key .kg { background: #dc7b62; } html.look:not(#z) .sx-key .kh { background: #7ea3c4; }
+html.look:not(#z) .lbl.sx-lbl { font: 600 13px/1 var(--mono); background: rgba(14,16,20,.7); padding: 1px 4px; border-radius: 3px; text-shadow: none; }
+html.look:not(#z) .lbl.sx-ax { font-size: 15px; color: #c9cdd4; text-shadow: 0 0 4px #0e1014; }
+@media (max-width: 1180px) {
+  html.look:not(#z) .ax-sunf.ax-duo { grid-template-columns: 1fr; grid-template-rows: auto minmax(560px, auto); overflow: auto; }
+  html.look:not(#z) .sx { border-left: 0; border-top: 1px solid #232730; }
+}
+/* 901–1180px: the field has a fixed height there, so the stacked rings need a height of their own (they collapsed to 0) */
+@media (min-width: 901px) and (max-width: 1180px) {
+  html.look:not(#z) .ax-duo .ax-sunw { height: min(72vh, 560px); }
+  html.look:not(#z) .ax-duo .ax-sunsvg { max-height: none; }
+}
+/* "?" help card on the symmetry-element cell */
+html.look:not(#z) .sx-q { width: 22px; height: 22px; flex: none; display: inline-grid; place-items: center; border: 1px solid #3a3f4a; border-radius: 50%; background: transparent; color: #9aa0aa; font: 600 12.5px/1 var(--sans); cursor: pointer; transition: border-color .15s, color .15s, background .15s; align-self: center; }
+html.look:not(#z) .sx-q:hover, html.look:not(#z) .sx-q.on { border-color: #d4a56a; color: #d4a56a; background: rgba(212,165,106,.08); }
+html.look:not(#z) .sx-help { position: absolute; z-index: 6; top: 50px; left: 14px; right: 14px; bottom: 14px; overflow: auto; padding: 16px 18px 14px; background: rgba(20,23,28,.97); border: 1px solid #2c313b; border-radius: 10px; box-shadow: 0 18px 40px -12px rgba(0,0,0,.6); color: #c9cdd4; font-size: 13px; line-height: 1.5; }
+html.look:not(#z) .sx-help h4 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: #f0ede6; }
+html.look:not(#z) .sx-help > p { margin: 0 0 10px; color: #9aa0aa; }
+html.look:not(#z) .sx-help dl { margin: 0; display: grid; grid-template-columns: 128px 1fr; gap: 8px 14px; }
+html.look:not(#z) .sx-help dt { font-weight: 600; color: #f0ede6; display: flex; align-items: baseline; gap: 6px; }
+html.look:not(#z) .sx-help dd { margin: 0; }
+html.look:not(#z) .sx-help dt i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; flex: none; }
+html.look:not(#z) .sx-help .kp { background: #b399d4; } html.look:not(#z) .sx-help .kg { background: #dc7b62; } html.look:not(#z) .sx-help .kh { background: #7ea3c4; }
+html.look:not(#z) .sx-x { position: absolute; top: 8px; right: 10px; width: 26px; height: 26px; border: 0; background: none; color: #9aa0aa; font-size: 20px; line-height: 1; cursor: pointer; }
+html.look:not(#z) .sx-x:hover { color: #f0ede6; }
+html.look:not(#z) .sx-head b { margin-left: auto; }
+/* "?" next to the element buttons */
+html.look:not(#z) .sx-chips { position: relative; align-items: center; }
+html.look:not(#z) .sx-q-chips { margin-left: 2px; }
+html.look:not(#z) .sx-pop { position: absolute; z-index: 7; left: 0; right: 0; bottom: calc(100% + 8px); max-height: 52vh; overflow: auto; padding: 14px 16px 12px; background: rgba(20,23,28,.98); border: 1px solid #2c313b; border-radius: 10px; box-shadow: 0 18px 40px -12px rgba(0,0,0,.6); color: #c9cdd4; font-size: 13px; line-height: 1.45; }
+html.look:not(#z) .sx-pop h4 { margin: 0 0 4px; font-size: 14.5px; font-weight: 600; color: #f0ede6; }
+html.look:not(#z) .sx-pop > p { margin: 0 0 8px; color: #9aa0aa; }
+html.look:not(#z) .sx-pop ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+html.look:not(#z) .sx-pop li { display: grid; grid-template-columns: 18px 30px 38px 1fr; align-items: center; gap: 6px; }
+html.look:not(#z) .sx-pop li b { font-size: 14px; color: #f0ede6; }
+html.look:not(#z) .sx-pop li small { font: 11.5px var(--mono); color: #9aa0aa; }
+html.look:not(#z) .sx-pop .sx-pop-f { margin: 10px 0 0; font-size: 12px; color: #9aa0aa; }
+/* three.js 2D labels get large z-indices per depth: keep them inside the stage so the help cards cover them */
+html.look:not(#z) .sx-stage { isolation: isolate; z-index: 0; }
+html.look:not(#z) :is(.sx-help, .sx-pop) { background: #14171c; }
+html.look:not(#z) .sx-chips .sx-q-chips { margin-left: 0; }
+html.look:not(#z) .sx-chips .sx-q-chips + .sx-tour { margin-left: auto; }
+html.look:not(#z) .sx-help, html.look:not(#z) .sx-pop { background: #14171c !important; opacity: 1 !important; }

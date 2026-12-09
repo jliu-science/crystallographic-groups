@@ -40,7 +40,7 @@ export function useScene(cameraDistance = 4) {
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
-    // alive on arrival: a slow drift (~2°/s) until the visitor grabs the view, then it is theirs (joe 2026-12-07)
+    // alive on arrival: a slow drift (~2°/s) until the visitor grabs the view, then it is theirs (jie 2026-12-07)
     controls.autoRotate = true;
     controls.autoRotateSpeed = 0.35;
     const cv = renderer.domElement;
