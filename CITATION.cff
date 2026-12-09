@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Crystallographic Groups: lattice, Laue, point and space groups"
+abstract: "An interactive teaching simulator for the lattice, Laue, point and space groups that matter when collecting and processing single-crystal diffraction data, covering all 230 space-group types."
+authors:
+  - family-names: Liu
+    given-names: Jie
+    orcid: "https://orcid.org/0000-0002-1301-057X"
+repository-code: "https://github.com/jliu-science/crystallographic-groups"
+license: MIT
+keywords:
+  - crystallography
+  - space groups
+  - Laue class
+  - point groups
+  - single-crystal X-ray diffraction
+  - teaching
+  - simulation

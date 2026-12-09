@@ -1,0 +1,23 @@
+{
+  "title": "Crystallographic Groups: lattice, Laue, point and space groups",
+  "description": "An interactive teaching simulator for the lattice, Laue, point and space groups that matter when collecting and processing single-crystal diffraction data, covering all 230 space-group types.",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Liu, Jie",
+      "orcid": "0000-0002-1301-057X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "crystallography",
+    "space groups",
+    "Laue class",
+    "point groups",
+    "single-crystal X-ray diffraction",
+    "teaching",
+    "simulation"
+  ],
+  "notes": "Code is released under the MIT License; text, figures and other content under CC BY 4.0 (see CONTENT-LICENSE.md), with the exclusions listed there."
+}
