@@ -1,5 +1,7 @@
 # Lattice, Laue, point and space groups
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25011478.svg)](https://doi.org/10.5281/zenodo.25011478)
+
 An interactive teaching simulator for the four symmetry groups that matter when you collect and process single-crystal diffraction data. Definitions follow the IUCr Online Dictionary of Crystallography and *International Tables for Crystallography* Vol. A (6th ed.).
 
 Double-click `index.html`: a single self-contained file, no server needed, runs offline.
