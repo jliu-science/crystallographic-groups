@@ -441,7 +441,7 @@ export const SYMMETRY_ELEMENTS: ElementSpec[] = [
     seitz: '{2₀₀₁ | 0, 0, ½}',
     definition: 'Turns 180° and slides ½ repeat along the axis. Two steps climb +1 T.',
     inPointGroup: '2 (slide drops)',
-    diffraction: '00l: l = 2n (not diagnostic in I lattices: I222 ≡ I2₁2₁2₁, I23 ≡ I2₁3 here)',
+    diffraction: '00l: l = 2n (the I centring already gives this, so it cannot tell I222 from I2₁2₁2₁ or I23 from I2₁3)',
     note: 'Achiral (+½ ≡ −½ mod 1). The most common symmetry element in organic and protein crystals.',
     examples: [
       { no: 4, hm: 'P2₁', el: '2₁' },
