@@ -34,6 +34,8 @@ const standaloneHtml = [
   '    <style>',
   safeCss,
   '    </style>',
+  '    <script>window.goatcounter={path:function(){return location.pathname+location.search+location.hash}};addEventListener(\'hashchange\',function(){var g=window.goatcounter;if(g&&g.count)g.count({path:location.pathname+location.search+location.hash})})</script>',
+  '    <script data-goatcounter="https://jliu-science.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>',
   '  </head>',
   '  <body >',
   '    <div id="root"></div>',
