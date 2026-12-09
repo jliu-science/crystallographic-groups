@@ -1,0 +1,61 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, '..');
+const distDir = path.resolve(rootDir, 'dist');
+
+const jsPath = path.resolve(distDir, 'bundle.js');
+const cssPath = path.resolve(distDir, 'bundle.css');
+
+if (!fs.existsSync(jsPath)) {
+  throw new Error(`Missing built JS bundle at ${jsPath}`);
+}
+
+const rawJs = fs.readFileSync(jsPath, 'utf-8');
+const rawCss = fs.existsSync(cssPath) ? fs.readFileSync(cssPath, 'utf-8') : '';
+
+// Prevent premature </script> or </style> closing tags when inlined into HTML
+const safeJs = rawJs.replace(/<\/script/gi, '<\\/script');
+const safeCss = rawCss.replace(/<\/style/gi, '<\\/style');
+
+// Syntax-validate the inlined JS via Node's V8 parser to guarantee zero corruption
+new vm.Script(safeJs, { filename: 'inlined-bundle.js' });
+
+const standaloneHtml = [
+  '<!doctype html>',
+  '<html lang="en">',
+  '  <head>',
+  '    <meta charset="UTF-8" />',
+  '    <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+  '    <title>Crystallographic Groups</title>',
+  '    <style>',
+  safeCss,
+  '    </style>',
+  '  </head>',
+  '  <body >',
+  '    <div id="root"></div>',
+  '    <script>',
+  safeJs,
+  '    </script>',
+  '  </body>',
+  '</html>',
+  '',
+].join('\n');
+
+const rootIndexPath = path.resolve(rootDir, 'index.html');
+const distIndexPath = path.resolve(distDir, 'index.html');
+
+fs.writeFileSync(rootIndexPath, standaloneHtml, 'utf-8');
+fs.writeFileSync(distIndexPath, standaloneHtml, 'utf-8');
+
+// Clean up intermediate split files in dist so dist/index.html is also cleanly standalone
+fs.unlinkSync(jsPath);
+if (fs.existsSync(cssPath)) fs.unlinkSync(cssPath);
+
+const sizeKb = (Buffer.byteLength(standaloneHtml, 'utf-8') / 1024).toFixed(1);
+console.log(`✓ Standalone file:// HTML generated (${sizeKb} KB):`);
+console.log(`  - ${rootIndexPath}`);
+console.log(`  - ${distIndexPath}`);

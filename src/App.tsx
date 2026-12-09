@@ -1,0 +1,89 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { SPACE_GROUP_BY_NUMBER } from './crystallography/spaceGroups230.ts';
+import { buildUnitCellAtoms, type MotifMode } from './crystallography/symmetryEngine.ts';
+import type { ElementSym, Radiation } from './crystallography/scattering.ts';
+import type { SpaceGroupEntry, Vec3 } from './crystallography/types.ts';
+import { EXAMPLES, groupModel } from './lib/model.ts';
+import { BackgroundPage } from './pages/BackgroundPage.tsx';
+import { BoldHome } from './pages/BoldHome.tsx';
+import { StrategySim } from './pages/StrategySim.tsx';
+import { SymmetryLayers } from './pages/SymmetryLayers.tsx';
+import { ReciprocalLayer, type Slice } from './components/ReciprocalLayer.tsx';
+import { RealSpace } from './components/RealSpace.tsx';
+import { LabPage } from './pages/LabPage.tsx';
+import { AtlasPage } from './pages/AtlasPage.tsx';
+
+type Route = 'home' | 'idea' | 'symmetry' | 'lab' | 'lab4' | 'atlas3' | 'strategy' | 'atlas' | 'symmetry5';
+const ROUTES: Route[] = ['home', 'idea', 'symmetry', 'lab', 'lab4', 'atlas3', 'strategy', 'atlas', 'symmetry5'];
+
+function parseHash(): { route: Route; sg?: number } {
+  const h = window.location.hash.replace(/^#\/?/, '');
+  const [path, query] = h.split('?');
+  const route = (ROUTES.includes(path as Route) ? path : 'home') as Route;
+  const sg = query ? Number(new URLSearchParams(query).get('sg')) : undefined;
+  return { route, sg: sg && sg >= 1 && sg <= 230 ? sg : undefined };
+}
+
+export default function App() {
+  const first = EXAMPLES[0];
+  const [route, setRoute] = useState<Route>(() => parseHash().route);
+  const [sg, setSgState] = useState<SpaceGroupEntry>(() => SPACE_GROUP_BY_NUMBER.get(parseHash().sg ?? first.sg)!);
+  const [motif, setMotif] = useState<MotifMode>(first.motif);
+  const [wyckoff, setWyckoff] = useState<Vec3>(first.wyckoff);
+  const [slice, setSlice] = useState<Slice>(first.slice);
+  const [anomalous, setAnomalous] = useState(false);
+  const [elems, setElems] = useState<[ElementSym, ElementSym, ElementSym]>(['Br', 'C', 'O']);
+  const [radiation, setRadiation] = useState<Radiation>('Cu');
+  const [hoverOp, setHoverOp] = useState<string | null>(null);
+
+  useEffect(() => {
+    const on = () => {
+      const p = parseHash();
+      setRoute(p.route);
+      if (p.sg) setSgState(SPACE_GROUP_BY_NUMBER.get(p.sg)!);
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+
+  const setSg = (s: SpaceGroupEntry) => {
+    setSgState(s);
+    if (motif === 'bare') setMotif('chiral');
+    setHoverOp(null);
+  };
+  const loadExample = (i: number) => {
+    const e = EXAMPLES[i];
+    setSgState(SPACE_GROUP_BY_NUMBER.get(e.sg)!);
+    setMotif(e.motif);
+    setWyckoff(e.wyckoff);
+    setSlice(e.slice);
+    setAnomalous(false);
+    setHoverOp(null);
+  };
+
+  const m = useMemo(() => groupModel(sg), [sg]);
+  const atoms = useMemo(() => buildUnitCellAtoms(sg, motif, wyckoff, 1, elems, radiation), [sg, motif, wyckoff, elems, radiation]);
+
+  switch (route) {
+    case 'idea':
+      return <BackgroundPage sg={sg} setSg={setSg} loadExample={loadExample} />;
+    case 'symmetry':
+    case 'symmetry5':
+      return <SymmetryLayers sg={sg} setSg={setSg} motif={motif} setMotif={setMotif} wyckoff={wyckoff} loadExample={loadExample} elems={elems} radiation={radiation} />;
+    case 'strategy':
+      return <StrategySim dark sg={sg} setSg={setSg} />;
+    case 'lab':
+    case 'lab4':
+      return (
+        <LabPage variant="c" sg={sg} setSg={setSg} m={m} loadExample={loadExample} hoverOp={hoverOp} onHoverOp={setHoverOp}
+          crystal={<RealSpace m={m} atoms={atoms} motif={motif} onMotif={setMotif} wyckoff={wyckoff} onWyckoff={setWyckoff} hoverOp={hoverOp} onHoverOp={setHoverOp} elems={elems} onElems={setElems} radiation={radiation} onRadiation={setRadiation} />}
+          pattern={<ReciprocalLayer m={m} atoms={atoms} slice={slice} onSlice={setSlice} anomalous={anomalous} onAnomalous={setAnomalous} />} />
+      );
+    case 'atlas':
+    case 'atlas3':
+      return <AtlasPage sg={sg} setSg={setSg} variant="sun" />;
+    default:
+      return <BoldHome />;
+  }
+}
