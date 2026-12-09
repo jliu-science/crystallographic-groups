@@ -15,7 +15,8 @@ html.look .bh nav .sd-trigger { margin-left: -24px; margin-right: auto; flex-shr
 .bh { overflow-x: clip !important; }
 html.look .bh .bh-top { position: sticky; top: 0; z-index: 10; }
 html.look .bh .bh-top > nav { position: relative !important; top: auto; }
-html.look .bh .bh-top .sd-drawer { position: static; font-weight: 400; }
+html.look .bh .bh-top .sd-drawer { font-weight: 400; }
+html.look .bh .bh-top .sd-drawer:not(.sd-float) { position: static; }
 /* the home page's reset (.bh * { margin: 0; padding: 0 }) would flatten the drawer: restore its own spacing */
 html.look .bh nav .sd-trigger { padding: 0 8px; }
 html.look .bh .bh-top .sd-inner { padding: 18px 32px 24px; margin: 0 auto; }
