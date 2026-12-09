@@ -20,54 +20,21 @@ function ptsStr(pts: [number, number][]) {
   return pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' ');
 }
 
-/** Screw-axis curved or straight arms radiating from polygon vertices, per ITA Vol. A. */
-function screwTails(
-  n: number,
-  rInner: number,
-  rOuter: number,
-  hand: 1 | -1 | 0,
-  deg0 = -90,
-  double = false,
-): React.ReactNode {
-  const dirs = double ? [0, 1] : [0];
-  return Array.from({ length: n }, (_, i) => {
-    const baseDeg = deg0 + (360 * i) / n;
-    const a0 = (baseDeg * Math.PI) / 180;
-    const x0 = 16 + rInner * Math.cos(a0);
-    const y0 = 16 + rInner * Math.sin(a0);
-    if (hand === 0) {
-      // achiral screw (4_2, 6_3): straight tangential extensions (ITA style)
-      const aT = a0 + Math.PI / 2;
-      const x1 = x0 + Math.cos(aT) * (rOuter - rInner);
-      const y1 = y0 + Math.sin(aT) * (rOuter - rInner);
-      const x2 = x0 - Math.cos(aT) * (rOuter - rInner) * 0.45;
-      const y2 = y0 - Math.sin(aT) * (rOuter - rInner) * 0.45;
-      return <line key={i} x1={x2.toFixed(2)} y1={y2.toFixed(2)} x2={x1.toFixed(2)} y2={y1.toFixed(2)} strokeWidth="1.8" strokeLinecap="round" />;
-    }
-    return dirs.map((d) => {
-      const rShift = d ? 1.5 : 0;
-      // ITA convention: right-handed (n_1, n_2) curls anticlockwise in projection (+hand -> -angle in SVG y-down)
-      const sweep = -hand * (double ? 0.52 : 0.46);
-      const aMid = a0 + sweep * 0.55;
-      const aEnd = a0 + sweep;
-      const rM = (rInner + rOuter) * 0.52 + rShift;
-      const rE = rOuter + rShift;
-      const sx = 16 + (rInner - 0.5) * Math.cos(a0);
-      const sy = 16 + (rInner - 0.5) * Math.sin(a0);
-      const mx = 16 + rM * Math.cos(aMid);
-      const my = 16 + rM * Math.sin(aMid);
-      const ex = 16 + rE * Math.cos(aEnd);
-      const ey = 16 + rE * Math.sin(aEnd);
-      return (
-        <path
-          key={`${i}-${d}`}
-          d={`M${sx.toFixed(2)},${sy.toFixed(2)} Q${mx.toFixed(2)},${my.toFixed(2)} ${ex.toFixed(2)},${ey.toFixed(2)}`}
-          fill="none"
-          strokeWidth={double ? '1.55' : '1.85'}
-          strokeLinecap="round"
-        />
-      );
-    });
+/**
+ * Screw-axis barbs as in ITA Vol. A: straight strokes that continue a polygon edge beyond a vertex.
+ * hand +1 (n₁, n₂ for 6) and hand −1 (n₃ for 4, n₂ for 3, n₄/n₅ for 6) give mirror-image pinwheels.
+ * Number of barbs = n / gcd(n, p): 4₁ 4₃ 6₁ 6₅ have n, 6₂ 6₄ have 3, 4₂ 6₃ have 2 (opposite vertices).
+ */
+function screwTails(n: number, r: number, len: number, hand: 1 | -1, deg0: number, count = n): React.ReactNode {
+  const step = n / count;
+  const v = (deg: number): [number, number] => [16 + r * Math.cos((deg * Math.PI) / 180), 16 + r * Math.sin((deg * Math.PI) / 180)];
+  return Array.from({ length: count }, (_, k) => {
+    const deg = deg0 + (360 * k * step) / n;
+    const [x0, y0] = v(deg);
+    const [xn, yn] = v(deg + (hand * 360) / n);
+    const dx = x0 - xn, dy = y0 - yn, l = Math.hypot(dx, dy);
+    const x1 = x0 + (dx / l) * len, y1 = y0 + (dy / l) * len;
+    return <line key={k} x1={x0.toFixed(2)} y1={y0.toFixed(2)} x2={x1.toFixed(2)} y2={y1.toFixed(2)} strokeWidth="1.9" strokeLinecap="round" />;
   });
 }
 
@@ -131,12 +98,9 @@ export function ItaGlyph({
         </>
       )}
 
-      {/* e-glide: double glide (dashed + dotted paired, ITA 2002) */}
+      {/* e-glide normal to the projection plane: dash-dot-dot line (ITA Vol. A, de Wolff et al. 1992) */}
       {id === 'e' && (
-        <>
-          <line x1="4" y1="13" x2="28" y2="13" strokeWidth="2.2" strokeDasharray="5.5 3.5" strokeLinecap="round" />
-          <line x1="5" y1="19.5" x2="27" y2="19.5" strokeWidth="2.6" strokeDasharray="0.1 5.2" strokeLinecap="round" />
-        </>
+        <line x1="3.5" y1="16" x2="28.5" y2="16" strokeWidth="2.6" strokeDasharray="5 3 0.1 3 0.1 3" strokeLinecap="round" />
       )}
 
       {/* 2-fold rotation: filled lens (digon) */}
@@ -162,13 +126,13 @@ export function ItaGlyph({
       {id === '3_1' && (
         <>
           <polygon points={ptsStr(polyPts(3, 7.6, -90))} stroke="none" />
-          {screwTails(3, 7.3, 13.2, 1, -90)}
+          {screwTails(3, 7.6, 6.2, 1, -90)}
         </>
       )}
       {id === '3_2' && (
         <>
           <polygon points={ptsStr(polyPts(3, 7.6, -90))} stroke="none" />
-          {screwTails(3, 7.3, 13.2, -1, -90)}
+          {screwTails(3, 7.6, 6.2, -1, -90)}
         </>
       )}
 
@@ -189,19 +153,19 @@ export function ItaGlyph({
       {id === '4_1' && (
         <>
           <polygon points={ptsStr(polyPts(4, 7.8, -45))} stroke="none" />
-          {screwTails(4, 7.6, 13.2, 1, -45)}
+          {screwTails(4, 7.8, 6.0, 1, -45)}
         </>
       )}
       {id === '4_2' && (
         <>
           <polygon points={ptsStr(polyPts(4, 7.8, -45))} stroke="none" />
-          {screwTails(4, 7.6, 12.6, 0, -45)}
+          {screwTails(4, 7.8, 6.0, -1, -45, 2)}
         </>
       )}
       {id === '4_3' && (
         <>
           <polygon points={ptsStr(polyPts(4, 7.8, -45))} stroke="none" />
-          {screwTails(4, 7.6, 13.2, -1, -45)}
+          {screwTails(4, 7.8, 6.0, -1, -45)}
         </>
       )}
 
@@ -222,31 +186,31 @@ export function ItaGlyph({
       {id === '6_1' && (
         <>
           <polygon points={ptsStr(polyPts(6, 7.4, 0))} stroke="none" />
-          {screwTails(6, 7.3, 12.8, 1, 0)}
+          {screwTails(6, 7.4, 5.4, 1, 0)}
         </>
       )}
       {id === '6_2' && (
         <>
-          <polygon points={ptsStr(polyPts(6, 7.0, 0))} stroke="none" />
-          {screwTails(6, 6.8, 12.0, 1, 0, true)}
+          <polygon points={ptsStr(polyPts(6, 7.4, 0))} stroke="none" />
+          {screwTails(6, 7.4, 5.4, 1, 0, 3)}
         </>
       )}
       {id === '6_3' && (
         <>
           <polygon points={ptsStr(polyPts(6, 7.4, 0))} stroke="none" />
-          {screwTails(6, 7.4, 11.4, 0, 0)}
+          {screwTails(6, 7.4, 5.4, 1, 0, 2)}
         </>
       )}
       {id === '6_4' && (
         <>
-          <polygon points={ptsStr(polyPts(6, 7.0, 0))} stroke="none" />
-          {screwTails(6, 6.8, 12.0, -1, 0, true)}
+          <polygon points={ptsStr(polyPts(6, 7.4, 0))} stroke="none" />
+          {screwTails(6, 7.4, 5.4, -1, 0, 3)}
         </>
       )}
       {id === '6_5' && (
         <>
           <polygon points={ptsStr(polyPts(6, 7.4, 0))} stroke="none" />
-          {screwTails(6, 7.3, 12.8, -1, 0)}
+          {screwTails(6, 7.4, 5.4, -1, 0)}
         </>
       )}
 
