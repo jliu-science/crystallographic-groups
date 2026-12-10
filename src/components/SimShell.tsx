@@ -4,7 +4,7 @@ import { SPACE_GROUPS_230, SPACE_GROUP_BY_NUMBER } from '../crystallography/spac
 import type { SpaceGroupEntry } from '../crystallography/types.ts';
 
 /** one line shown at the foot of every page */
-export const COPYRIGHT = '© Copyright 2026 Jliu';
+export const COPYRIGHT = '© 2026 J. Liu · Crystallographic Groups · MIT / CC BY 4.0';
 
 export function SimShell({ title, subtitle, guide, canvas, overlay, children, theme, info, controlsLeft, band, bandTools, noSide }: {
   /** extra controls placed on the band's title row */

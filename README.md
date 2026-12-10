@@ -105,4 +105,4 @@ npm.cmd run build   # rebuilds the standalone index.html and dist/index.html
 
 Code: [MIT](LICENSE). Texts and figures: [CC BY 4.0](CONTENT-LICENSE.md). Quotations from the IUCr Online Dictionary and *International Tables* are cited where used and are not covered by these licences. Bundled libraries and fonts keep their own licences, see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-© Copyright 2026 Jliu
+© 2026 J. Liu
