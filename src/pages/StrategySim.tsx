@@ -30,6 +30,7 @@ const withIds = (runs: Omit<Run, 'id'>[]) => runs.map((r) => ({ ...r, id: nextId
 export function StrategySim({ sg, setSg, dark = false }: { sg: SpaceGroupEntry; setSg: (s: SpaceGroupEntry) => void; dark?: boolean }) {
   DOT = dark ? DOT_DARK : DOT_LIGHT;
   SC = dark ? SC_DARK : SC_LIGHT;
+  const [scale, setScale] = useState(100);
   const [compact, setCompact] = useState(() => matchMedia('(max-width: 900px)').matches);
   useEffect(() => {
     const media = matchMedia('(max-width: 900px)');
@@ -564,6 +565,13 @@ export function StrategySim({ sg, setSg, dark = false }: { sg: SpaceGroupEntry; 
   );
   return (
     <SimShell
+      pageScale={compact ? 1 : scale / 100}
+      bandTools={!compact && <div className="page-scale" role="group" aria-label="Page zoom">
+        Page
+        <button aria-label="Zoom page out" disabled={scale <= 75} onClick={() => setScale(scale - 5)}>−</button>
+        <button title="Reset page zoom" onClick={() => setScale(100)}>{scale}%</button>
+        <button aria-label="Zoom page in" disabled={scale >= 115} onClick={() => setScale(scale + 5)}>+</button>
+      </div>}
       band={band}
       theme={dark ? 'dark' : undefined}
       title="Strategy & Completeness"

@@ -386,3 +386,28 @@
     & .note {padding:5px 10px!important}
   }
 }
+
+html.look:not(#z):not(#m) .bh {
+  & .menu {background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:16px!important}
+  & .simx {padding:4px 0!important;background:transparent!important;border:0!important;min-height:0!important}
+  & .simx .ld {margin-bottom:6px!important}
+  & footer {margin-top:12px!important;padding-block:10px!important}
+}
+@media (min-width:1101px) {
+  html.look:not(#z):not(#m) .bh .menu {grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}
+.page-scale {display:flex;gap:4px;align-items:center;font-size:13px}
+.page-scale button {background:white;color:#18344b;border:1px solid #b7c8d1;border-radius:4px;height:28px;min-width:30px;font:600 13px system-ui;cursor:pointer}
+.page-scale button:hover {background:#e3f3f0}
+.page-scale button:disabled {opacity:.45}
+html.look:not(#z):not(#m) .sim.banded:has(.scan-view) .sim-copy {right:280px!important}
+@media (max-width:1100px) {
+  .sim:has(.page-scale) .sim-copy {position:static!important}
+}
+@media (min-width:1101px) {
+  html.look:not(#z):not(#m) .bh .home {min-height:0!important;padding-bottom:0!important;row-gap:16px!important}
+  html.look:not(#z):not(#m) .bh footer {margin-top:6px!important;gap:4px!important}
+}
+@media (min-width:901px) and (max-width:1200px) {
+  html.look:not(#z):not(#m) .sim.banded:has(.scan-view) .sim-copy {font-size:9px!important;right:272px!important}
+}

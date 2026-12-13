@@ -4,10 +4,11 @@ import { SPACE_GROUPS_230, SPACE_GROUP_BY_NUMBER } from '../crystallography/spac
 import type { SpaceGroupEntry } from '../crystallography/types.ts';
 
 /** one line shown at the foot of every page */
-export const COPYRIGHT = '© 2026 jie · Crystallographic Groups · MIT / CC BY 4.0';
+export const COPYRIGHT = '© 2026 J. Liu · Crystallographic Groups · MIT / CC BY 4.0';
 
-export function SimShell({ title, subtitle, guide, canvas, overlay, children, theme, info, controlsLeft, band, bandTools, noSide }: {
+export function SimShell({ title, subtitle, guide, canvas, overlay, children, theme, info, controlsLeft, band, bandTools, pageScale, noSide }: {
   /** extra controls placed on the band's title row */
+  pageScale?: number;
   bandTools?: React.ReactNode;
   /** bold stage layout: a dark top band spanning the page (title, space group, groups) */
   band?: React.ReactNode;
@@ -36,7 +37,7 @@ export function SimShell({ title, subtitle, guide, canvas, overlay, children, th
   );
   if (band) {
     return (
-      <div className={`sim dark banded ${info ? (noSide ? 'b-info' : 'three-col') : 'two-left'}`}>
+      <div style={pageScale ? { zoom: pageScale } : undefined} className={`sim dark banded ${info ? (noSide ? 'b-info' : 'three-col') : 'two-left'}`}>
         <header className="sim-band">
           <div className="sb-title"><a className="lx-back" href="#/">← Home</a><b title={subtitle}>{title}</b>
             {bandTools && <div className="sb-tools">{bandTools}</div>}
