@@ -298,6 +298,9 @@ export function ElementsPage({
               <span>{ob(stepNote(spec, step))}</span>
             </div>
 
+            <select className="element-picker" aria-label="Symmetry element" value={spec.id} onChange={event => pickElement(event.target.value)}>
+              {SYMMETRY_ELEMENTS.map(el => <option key={el.id} value={el.id}>{el.symbol} · {el.name}</option>)}
+            </select>
             <div className="elx-bar">
               <button className="elx-btn primary" onClick={handleApply}>
                 {step >= spec.cycleSteps ? '↺ Start cycle again' : `Apply again (+1 → ${step + 1}/${spec.cycleSteps})`}

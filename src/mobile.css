@@ -44,3 +44,192 @@
   html.look:not(#z):not(#m) .bgx .ax-tools { flex-wrap: wrap; }
   html.look:not(#z):not(#m) .bgx .ax-filters { flex-wrap: wrap; }
 }
+
+.rotate-hint {
+  position:fixed; z-index:9999; bottom:calc(16px + env(safe-area-inset-bottom)); left:50%;
+  transform:translateX(-50%); width:min(94vw,370px); display:flex; gap:12px; align-items:center;
+  background:#102439; color:white; padding:14px 16px; text-align:left; font:600 14px/1.4 var(--sans);
+  border:1px solid #53758c; border-radius:14px; box-shadow:0 6px 24px #07162933;
+}
+.rotate-hint small {display:block;color:#bbd5e9;font-size:12px;font-weight:400}
+.rotate-hint svg {color:#66dfd0;flex:none}
+@media (prefers-reduced-motion:no-preference) {
+  .rotate-hint svg {animation:turn-phone 1.7s ease-in-out 3}
+  @keyframes turn-phone {0%,15% {transform:rotate(-90deg)} 65%,100% {transform:rotate(0)}}
+}
+@media (max-width: 900px) {
+  html.look:not(#z):not(#m) {
+    & .bh .home {display:flex!important;flex-direction:column;gap:14px;padding:14px 16px!important}
+    & .bh .home > * {width:100%;min-width:0}
+    & .bh .stage {order:-1;height:clamp(250px,42svh,390px)!important;touch-action:pan-y!important}
+    & .bh .stage canvas {touch-action:pan-y!important}
+    & .bh .intro h1 {font-size:clamp(24px,6.7vw,34px)!important;margin-bottom:12px!important}
+    & .ax-sunf:is(.elx-duo,.ax-duo) {grid-template-rows:auto auto!important;height:auto!important;overflow:visible}
+    & .elx-view {grid-row:1;min-height:clamp(390px,54svh,500px)}
+    & .ax-duo .ax-sunw {grid-row:2;height:min(94vw,530px)}
+    & .ax-duo > :not(.ax-sunw) {min-height:460px}
+    & .sim.banded.two-left {display:flex!important;flex-direction:column}
+    & .sim.two-left .sim-side {order:2}
+    & .sim.two-left .sim-canvas {display:flex;flex-direction:column;height:auto!important;min-height:0;--rail:0px}
+    & .sim.two-left .three {position:relative!important;inset:auto!important;width:100%!important;height:clamp(310px,46svh,470px)!important}
+    & .sim.two-left .sim-scrub {position:relative!important;inset:auto!important;transform:none!important;width:100%!important;padding:10px!important;flex-wrap:wrap}
+    & .sim.two-left .right-rail {order:1;position:relative!important;inset:auto!important;width:100%!important;height:auto!important}
+    & .sim-copy {position:static!important;order:9;text-align:right}
+    & .lx-ladder {display:grid!important;grid-template-columns:repeat(2,1fr);gap:6px}
+
+  }
+}
+@media (max-width:900px) {
+ html.look:not(#z):not(#m) {
+  & .lx-ladder {grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  & .lx-g {min-width:0;gap:5px;padding:0}
+  & .lx-gs small {white-space:normal;font-size:11px}
+  & .lx-sup {display:none}
+  & .sim.banded.two-left .sim-canvas {display:contents}
+  & .sim.banded.two-left .three {background:#101923;position:sticky!important;top:0!important;z-index:6;height:clamp(210px,38svh,360px)!important}
+  & .sim.two-left .right-rail {order:3}
+  & .sim.two-left .sim-scrub {order:0}
+  & .ax-sunf:is(.elx-duo,.ax-duo) {overflow:visible!important}
+  & .elx-view, & .ax-duo .sx {position:sticky;top:0;z-index:4;background:#101923;min-height:0;height:clamp(345px,50svh,465px);padding:10px 16px}
+  & .elx-table {overflow:visible}
+  & .elx-stage, & .sx-stage {min-height:110px}
+  & .labx.lv-c {display:flex!important;flex-direction:column;overflow:visible;height:auto}
+  & .labx.lv-c .lx-right {order:-1;position:sticky;top:0;z-index:5;height:auto;min-height:0;padding:8px 12px;overflow:auto;max-height:49svh}
+  & .labx.lv-c .lx-top {order:-2}
+  & .lx-right .card > div > svg[width="100%"] {max-height:30svh}
+  & .labx.lv-c .lx-right .legend {font-size:10px;gap:4px}
+  & .labx.lv-c .lx-right .controls {margin:0;flex-wrap:wrap}
+  & .sim-canvas:has(.ly-stage) {display:flex;flex-direction:column;overflow:visible}
+  & .ly-stage {display:contents}
+  & .ly-left {position:sticky;top:0;z-index:4;background:#f5f6f5;padding:8px}
+  & .ly-left .ly-mainwrap {max-width:36svh;margin:auto}
+  & .sim-scrub.build {position:static;transform:none;order:1;width:100%;padding:8px!important}
+  & .ly-right {order:2}
+ }
+}
+@media (max-width:900px) and (orientation:landscape) {
+ html.look:not(#z):not(#m) {
+  & .ax-sunf:is(.elx-duo,.ax-duo) {grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  & .elx-view, & .ax-duo .sx {grid-column:1;grid-row:1;height:100svh}
+  & .elx-table, & .ax-duo .ax-sunw {grid-column:2;grid-row:1}
+  & .labx.lv-c {display:grid!important;grid-template-columns:1fr 1fr}
+  & .labx.lv-c .lx-top, & .labx.lv-c .lx-spine {grid-column:1/-1}
+  & .labx.lv-c .lx-right {max-height:100svh}
+  & .lx-right .card > div > svg[width="100%"] {max-height:54svh}
+  & .sim.banded.two-left {display:grid!important;grid-template-columns:52% 48%;grid-template-rows:auto auto auto auto}
+  & .sim.two-left .sim-band {grid-column:1/-1}
+  & .sim.banded.two-left .three {grid-column:1;grid-row:2/5;height:92svh!important}
+  & .sim.two-left :is(.sim-scrub,.sim-side,.right-rail) {grid-column:2;min-width:0}
+ }
+}
+
+@media(max-width:900px){
+ html.look:not(#z):not(#m) {
+  & .elx .ax-top {display:flex!important;flex-direction:column;align-items:stretch;gap:8px}
+  & .elx .ax-tools {flex-wrap:wrap}
+  & .sim.banded:has(.ly-stage) {display:flex;flex-direction:column}
+  & .sim.banded .sim-canvas:has(.ly-stage) {display:contents}
+  & .ly-left .ly-mainwrap {width:min(36svh,94vw)!important;max-width:36svh!important}
+  & .sim-scrub.build {flex:none;position:static!important;transform:none!important;order:0;padding:10px!important;flex-wrap:wrap}
+  & .sim-scrub.build .steps {flex-wrap:wrap}
+  & .ly-right {order:1;padding:12px}
+  & .sim-info {order:2}
+  & .sim.two-left .three {margin-inline:12px;width:calc(100% - 24px)!important}
+  & .labx.lv-c .lx-right .legend {display:flex;flex-wrap:wrap}
+  & .lx-right .card > div > svg[width="100%"] {max-height:25svh}
+  & .ax-duo .ax-sunsvg {max-height:none!important}
+ }
+}
+@media(max-width:900px) and (orientation:landscape){
+ html.look:not(#z):not(#m) {
+  & .ax-duo .ax-sunw {height:100svh}
+  & .sim.banded:has(.ly-stage) {display:grid!important;grid-template-columns:48% 52%;grid-template-rows:auto auto auto auto}
+  & .sim.banded:has(.ly-stage) .sim-band {grid-column:1/-1}
+  & .ly-left {grid-column:1;grid-row:2/5;align-self:start;height:auto}
+  & .ly-left .ly-mainwrap {width:min(68svh,40vw)!important;max-width:none!important;height:auto}
+  & .ly-left .ly-layer {flex-wrap:wrap;height:auto}
+  & .sim-scrub.build, & .ly-right, & .sim-info {grid-column:2}
+  & .lx-right .card > div > svg[width="100%"] {max-height:48svh}
+ }
+}
+
+.scan-view { display:contents }
+@media(max-width:900px) {
+ html.look:not(#z):not(#m) .sim.banded.two-left {
+   display:flex!important; flex-direction:column;
+   & .scan-view {display:grid; grid-template-columns:52% 48%;position:sticky;top:0;z-index:8;background:#101923;align-items:center}
+   & .scan-view .three {position:relative!important;grid-area:1/1;margin:0;width:100%!important;height:min(54vw,46svh)!important}
+   & .scan-view .det-frame {position:static;width:100%;padding:5px;background:#101923;border:0;box-shadow:none;color:white}
+   & .scan-view .det-frame canvas {width:min(100%,49svh);margin:auto}
+   & .scan-view .df-head {padding:2px;flex-wrap:wrap}
+   & .scan-view .df-head :is(b,span) {color:#e8edf2!important;font:12px var(--sans)}
+   & .scan-view .df-key {display:flex;gap:6px;flex-wrap:wrap;color:white;padding:3px;font-size:10px}
+   & .scan-view .df-foot {display:none}
+   & .scan-view .sim-scrub {grid-column:1/-1;gap:6px;padding:6px!important}
+   & .scan-view .scrub-main {min-width:0;flex:1}
+   & .scan-view .scrub-head .muted {display:none}
+   & .scan-view .dseg button {padding:7px 4px;font-size:11px}
+ }
+}
+@media(max-width:900px) and (orientation:landscape) {
+ html.look:not(#z):not(#m) .sim.banded.two-left .scan-view {
+   & .three {height:58svh!important}
+   & .det-frame canvas {width:min(100%,57svh)}
+ }
+}
+
+.element-picker {display:none}
+.layer-view {display:contents}
+@media(max-width:900px) {
+ html.look:not(#z):not(#m) {
+  & .element-picker {display:block;width:100%;color:white;background:#20364a;border:1px solid #517086;border-radius:6px;font-size:16px;padding:6px}
+  & .elx-view {height:clamp(390px,56svh,505px);overflow:auto}
+  & .elx-cap {padding:6px 0}
+  & .elx-btn {min-height:34px}
+  & .layer-view {display:flex;flex-direction:column;position:sticky;top:0;z-index:5;align-self:stretch;background:#f5f6f5;grid-column:1;grid-row:2/5}
+  & .layer-view .ly-left {position:static;height:auto;gap:6px}
+  & .layer-view .sim-scrub.build {display:flex;gap:5px;margin:0;max-height:16svh;overflow:auto}
+  & .layer-view .scrub-main {min-width:0;overflow:auto}
+  & .layer-view .dbtn {min-height:34px}
+  & .labx.lv-c {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;gap:0;align-items:start}
+  & .labx.lv-c :is(.lx-left,.lx-right,.lx-stage .card) {display:contents!important}
+  & .labx.lv-c :is(.lx-top,.lx-spine,.lx-read,.lx-stage .card > *) {grid-column:1/-1;min-width:0}
+  & .labx.lv-c .lx-stage .lx-cap {display:none}
+  & .labx.lv-c .lx-stage .card > :is(.cell-plot,.spots-plot) {grid-row:2;position:sticky;top:0;z-index:5;padding:6px;align-content:center;height:min(51vw,44svh)}
+  & .labx.lv-c .lx-stage .card > .cell-plot {grid-column:1;background:#eaf0f3}
+  & .labx.lv-c .lx-stage .card > .spots-plot {grid-column:2;background:#101923}
+  & .labx.lv-c :is(.cell-plot,.spots-plot) > svg {max-height:calc(min(51vw,44svh) - 34px)!important}
+  & .cell-plot::before {content:'Crystal';color:#17283b}
+  & .spots-plot::before {content:'Diffraction';color:white}
+  & .labx.lv-c .lx-stage .card > .atom-sliders {grid-row:3;padding:8px 16px;background:white}
+  & .atom-sliders input {height:28px}
+  & .labx.lv-c .lx-stage .card > .controls {padding:8px 12px;margin:0;background:white}
+  & .labx.lv-c .lx-right .card > :is(.controls,.legend,.note) {background:#101923;color:white;padding:10px;margin:0!important}
+  & .labx.lv-c .lx-right .controls {grid-row:4}
+  & .labx.lv-c .lx-left .card > :is(.legend,details) {padding:6px 12px}
+  & .labx.lv-c .lx-read {order:9}
+ }
+}
+@media(max-width:900px) and (orientation:landscape) {
+ html.look:not(#z):not(#m) {
+  & .elx-view {height:100svh}
+  & .layer-view {align-self:start}
+  & .layer-view .ly-mainwrap {width:min(48svh,40vw)!important;height:auto!important}
+  & .layer-view .ly-layer {gap:4px}
+  & .layer-view .ly-toggles {flex-wrap:wrap}
+  & .layer-view .sim-scrub.build {padding:4px!important}
+  & .labx.lv-c .atom-sliders {grid-template-columns:repeat(3,minmax(0,1fr))}
+  & .atom-sliders .label {grid-column:1/-1}
+ }
+}
+@media(max-width:900px) {
+ html.look:not(#z):not(#m) .labx.lv-c {
+  & :is(.lx-spine,.lx-read) {position:static!important;grid-row:auto!important;grid-column:1/-1!important;order:8;max-width:100%;overflow:auto}
+  & .lx-stage .card > .atom-sliders {position:sticky;top:min(51vw,44svh);z-index:4;box-shadow:0 1px 5px #10243922}
+  & .lx-stage .card > .atom-sliders .slider {min-width:0}
+  & .atom-sliders input {width:100%;min-width:0}
+  & .lx-stage .card > .controls {grid-row:auto}
+  & .lx-right .card > .controls {order:1}
+  & .lx-right .card > :is(.legend,.note) {order:2}
+ }
+}

@@ -224,7 +224,7 @@ export function SymmetryLayers({ sg, setSg, wyckoff, elems, radiation }: {
         <defs>
           <radialGradient id={`spot${li}`}><stop offset="0" stopColor="#ffffff" /><stop offset="0.55" stopColor="#dfe6ef" stopOpacity="0.9" /><stop offset="1" stopColor="#9fb0c4" stopOpacity="0" /></radialGradient>
         </defs>
-        <circle r="1.02" fill={'#050608'} stroke={'#2b313a'} strokeWidth="0.006" />
+        <circle r="1.02" fill={'#080e15'} stroke={'#2b313a'} strokeWidth="0.006" />
         {mirrors.map((a, i) => <line key={i} x1={-1.02 * Math.cos(a)} y1={-1.02 * Math.sin(a)} x2={1.02 * Math.cos(a)} y2={1.02 * Math.sin(a)} stroke={gColor} strokeOpacity="0.75" strokeWidth={big ? 0.007 : 0.012} />)}
         {g.nodes.map((nd) => {
           const I = Ifn(nd.h);
@@ -249,7 +249,7 @@ export function SymmetryLayers({ sg, setSg, wyckoff, elems, radiation }: {
             <g key={i}>
               {isSel && <circle cx={r.p[0]} cy={r.p[1]} r={rr} fill="none" stroke={'#07060d'} strokeWidth={big ? 0.02 : 0.03} />}
               <circle cx={r.p[0]} cy={r.p[1]} r={rr} fill="none" stroke={c} strokeWidth={big ? 0.008 : 0.014} strokeDasharray={!isSel && r.improper ? `${rr * 0.5} ${rr * 0.32}` : undefined} />
-              {big && <text x={r.p[0]} y={r.p[1] - rr - 0.014} textAnchor="middle" fill={c} fontSize={fs} fontWeight={600} paintOrder="stroke" stroke="#050608" strokeWidth={0.012}>{hklSvg(r.h)}</text>}
+              {big && <text x={r.p[0]} y={r.p[1] - rr - 0.014} textAnchor="middle" fill={c} fontSize={fs} fontWeight={600} paintOrder="stroke" stroke="#080e15" strokeWidth={0.012}>{hklSvg(r.h)}</text>}
             </g>
           );
         })}
@@ -261,7 +261,7 @@ export function SymmetryLayers({ sg, setSg, wyckoff, elems, radiation }: {
           return (
             <g>
               <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={cur.bad && check ? COL.bad : gColor} strokeWidth={0.008} />
-              <text x={(a[0] + b[0]) / 2 + (dy / l) * 0.05} y={(a[1] + b[1]) / 2 - (dx / l) * 0.05 + 0.014} textAnchor="middle" fill={gColor} fontSize={0.045} fontWeight={600} paintOrder="stroke" stroke="#050608" strokeWidth={0.014}>{opsym}</text>
+              <text x={(a[0] + b[0]) / 2 + (dy / l) * 0.05} y={(a[1] + b[1]) / 2 - (dx / l) * 0.05 + 0.014} textAnchor="middle" fill={gColor} fontSize={0.045} fontWeight={600} paintOrder="stroke" stroke="#080e15" strokeWidth={0.014}>{opsym}</text>
               <polygon points={`${b[0]},${b[1]} ${b[0] - hl * Math.cos(ang - 0.4)},${b[1] - hl * Math.sin(ang - 0.4)} ${b[0] - hl * Math.cos(ang + 0.4)},${b[1] - hl * Math.sin(ang + 0.4)}`} fill={cur.bad && check ? COL.bad : gColor} />
             </g>
           );
@@ -321,6 +321,7 @@ export function SymmetryLayers({ sg, setSg, wyckoff, elems, radiation }: {
       subtitle="Equivalent reflections on reciprocal-lattice layers"
       canvas={
         <div className="ly-stage">
+          <div className="layer-view">
           <div className="ly-left">
             <div className="ly-layer">
               <button className="dbtn" onClick={() => setN(-1)} disabled={layerN[main] <= -3}>‹</button>
@@ -332,16 +333,7 @@ export function SymmetryLayers({ sg, setSg, wyckoff, elems, radiation }: {
               {photo(main, true)}
             </div>
           </div>
-          <div className="ly-right">
-            <div className="ly-thumbs">{others.map((li) => photo(li, false))}</div>
-            <div className="ly-story">
-              <span className="sb-step">{n > 1 ? <>Operation <b>{Math.min(step, last) + 1}</b> / {n}</> : 'Identity only'}</span>
-              <p>{story}</p>
-            </div>
-          </div>
-        </div>
-      }
-      overlay={n > 1 ? (
+      {n > 1 ? (
         <div className="sim-scrub build">
           <button className="dbtn play" onClick={() => { setStep(0); setPlaying(true); }} title="Restart">↺</button>
           <button className="dbtn play" onClick={() => { if (done) setStep(0); setPlaying(!playing || done); }} title={playing ? 'Pause' : 'Play'}>{playing ? '❚❚' : '▶'}</button>
@@ -358,6 +350,16 @@ export function SymmetryLayers({ sg, setSg, wyckoff, elems, radiation }: {
           <button className="dbtn" disabled={done} onClick={() => { setPlaying(false); setStep(last); }}>Show all</button>
         </div>
       ) : undefined}
+          </div>
+          <div className="ly-right">
+            <div className="ly-thumbs">{others.map((li) => photo(li, false))}</div>
+            <div className="ly-story">
+              <span className="sb-step">{n > 1 ? <>Operation <b>{Math.min(step, last) + 1}</b> / {n}</> : 'Identity only'}</span>
+              <p>{story}</p>
+            </div>
+          </div>
+        </div>
+      }
       info={
         <>
           <div className="info-title">Reading the photos</div>

@@ -144,7 +144,7 @@ export function ReciprocalLayer({ m, atoms, slice, onSlice, anomalous, onAnomalo
         </label>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', justifyItems: 'center' }}>
+      <div className="spots-plot" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', justifyItems: 'center' }}>
         <svg viewBox={`${-SIZE / 2} ${-SIZE / 2} ${SIZE} ${SIZE}`} width="100%" style={{ maxWidth: 470 }}>
           <circle r={RAD} fill="var(--surface-2)" />
           <line x1={-RAD} y1={0} x2={RAD} y2={0} stroke="var(--line)" />

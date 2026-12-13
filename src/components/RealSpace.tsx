@@ -150,7 +150,7 @@ export function RealSpace({ m, atoms, motif, onMotif, wyckoff, onWyckoff, hoverO
         </div>
       )}
 
-      <div style={{ display: 'grid', justifyItems: 'center' }}>
+      <div className="cell-plot" style={{ display: 'grid', justifyItems: 'center' }}>
         <svg viewBox={`${-halfW} ${-halfW} ${SIZE} ${SIZE}`} width="100%" style={{ maxWidth: 440 }}>
           <defs>
             <marker id="rs-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
@@ -256,7 +256,7 @@ export function RealSpace({ m, atoms, motif, onMotif, wyckoff, onWyckoff, hoverO
             {motif !== 'single' && <p>Atoms of one copy are joined by a polygon; its colour tells the handedness.</p>}
             <p>Proper copies come from rotations and screws; mirror-image copies from inversion, mirrors, glides and rotoinversions.</p>
           </More>
-          <div style={{ display: 'grid', gap: 4 }}>
+          <div className="atom-sliders" style={{ display: 'grid', gap: 4 }}>
             <div className="label">Position of the first atom (x, y, z)</div>
             {(['x', 'y', 'z'] as const).map((n, i) => (
               <div className="slider" key={n}>

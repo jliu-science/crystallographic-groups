@@ -219,14 +219,14 @@ function Sunburst({ cur, show, lit, filtered, onHover, onPick }: {
       {SPACE_GROUPS_230.map((s, i) => {
         const on = lit(s);
         const isShow = s.number === show.number, isCur = s.number === cur.number;
-        const fill = isShow ? pc('#ffffff') : filtered ? (on ? pc('#ffb547') : pc('#2a2f37')) : s.isSymmorphic ? pc('#ff7a55') : '#a8503c';
+        const fill = isShow ? pc('#ffffff') : filtered ? (on ? pc('#ffb547') : pc('#2a2f37')) : s.pointGroup === showP ? (s.isSymmorphic ? '#ffac88' : '#e78264') : (s.isSymmorphic ? '#b38278' : '#795655');
         return (
           <path key={s.number} d={seg(c, c, ring.sg[0] * R, (ring.sg[1] - (s.isSymmorphic ? 0 : 0.05)) * R, i, i + 1, 0.0015)} fill={fill}
-            stroke={isCur ? pc('#ffb547') : 'none'} strokeWidth={isCur ? 3 : 0}
+            stroke={isCur ? pc('#ffb547') : 'none'} strokeWidth={isCur ? 4 : 0}
             onMouseEnter={() => onHover(s)} onClick={() => onPick(s)} style={{ cursor: 'pointer' }} />
         );
       })}
-      <circle cx={c} cy={c} r={ring.sys[0] * R - 6} fill="#14171c" stroke={pc('#2a2f37')} />
+      <circle cx={c} cy={c} r={ring.sys[0] * R - 6} fill="#101923" stroke={pc('#2a2f37')} />
       <foreignObject x={c - 92} y={c - 92} width={184} height={184}>
         <div className="ax-core"><span className="n">No. {show.number}</span><b>{obs(show.hmPretty)}</b><small>of 230</small></div>
       </foreignObject>

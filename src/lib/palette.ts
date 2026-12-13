@@ -1,9 +1,9 @@
 // Canvas / three.js / SVG colours written in code: the dark stages use the brightened mineral palette.
 const MAP: Record<string, string> = {
-  '#7fb2ff': '#7ea3c4', '#4fdcaa': '#6cb8a6', '#c99bff': '#b399d4', '#ff7a55': '#dc7b62', '#ffb547': '#d4a56a',
-  '#ff4d3d': '#e0604a', '#ffffff': '#f0ede6', '#eef0f3': '#f0ede6', '#e6e9ed': '#f0ede6', '#c4cad3': '#e2ddd3',
+  '#7fb2ff': '#79b5ff', '#4fdcaa': '#50d4ba', '#c99bff': '#c19af5', '#ff7a55': '#f18b70', '#ffb547': '#ffd166',
+  '#ff4d3d': '#e0604a', '#ffffff': '#f5f3ea', '#eef0f3': '#f5f3ea', '#e6e9ed': '#f5f3ea', '#c4cad3': '#e2ddd3',
   '#8b94a3': '#7a7770', '#7d8591': '#8e8a82', '#353b45': '#3a3a3e', '#3a4049': '#393d48', '#2a2f37': '#282b33',
-  '#1f5fae': '#7ea3c4', '#0b0d10': '#0e0f11', '#13805e': '#6cb8a6', '#7a3fb0': '#b399d4', '#c23a22': '#dc7b62',
+  '#1f5fae': '#79b5ff', '#0b0d10': '#0b111a', '#13805e': '#50d4ba', '#7a3fb0': '#c19af5', '#c23a22': '#f18b70',
 };
 /** palette colour: maps an original hex to the site palette */
 export const pc = (h: string) => MAP[h.toLowerCase()] ?? h;

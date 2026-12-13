@@ -1,6 +1,6 @@
 # Content licence (CC BY 4.0)
 
-© 2026 J. Liu.
+© 2026 jie.
 
 The **code** in this repository is licensed under the [MIT License](LICENSE).
 
@@ -11,7 +11,7 @@ link to the licence and indicate if changes were made.
 
 Suggested attribution:
 
-> Crystallographic Groups by J. Liu, https://github.com/jliu-science/crystallographic-groups, licensed under CC BY 4.0.
+> Crystallographic Groups by jie, https://github.com/jliu-science/crystallographic-groups, licensed under CC BY 4.0.
 
 ## Not covered
 

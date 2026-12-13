@@ -16,9 +16,9 @@ import { SPACE_GROUP_BY_NUMBER } from '../crystallography/spaceGroups230.ts';
 type G = 'P' | 'L' | 'H';
 /** reflection colours: hue and lightness kept far apart so they read on the ivory page and through the glass shells */
 const DOT_LIGHT = { meas: '#2e333b', eq: '#8b929d', miss: '#d3d7dd', hit: '#e08a00' }; // neutral data colours; amber = diffracting now. H/L/P/G hues are reserved for the groups
-const DOT_DARK = { meas: pc('#e6e9ed'), eq: pc('#7d8591'), miss: pc('#353b45'), hit: pc('#ffb547') };
-const SC_LIGHT = { axis: '#6d7580', origin: '#14171c', ewald: '#c27a00', lim: '#7d8591', res: '#2e333b', out: '#b86e00', ray: '#7c8490', fadeOut: '#d3d8df', paper: '#f4f5f7' };
-const SC_DARK = { axis: pc('#8b94a3'), origin: pc('#eef0f3'), ewald: pc('#ffb547'), lim: pc('#8b94a3'), res: pc('#c4cad3'), out: pc('#ffb547'), ray: pc('#8b94a3'), fadeOut: pc('#3a4049'), paper: pc('#0b0d10') };
+const DOT_DARK = { meas: '#e8edf2', eq: '#9aafc5', miss: '#667589', hit: '#ffe08a' };
+const SC_LIGHT = { axis: '#6d7580', origin: '#101923', ewald: '#c27a00', lim: '#7d8591', res: '#2e333b', out: '#b86e00', ray: '#7c8490', fadeOut: '#d3d8df', paper: '#f4f5f7' };
+const SC_DARK = { axis: pc('#8b94a3'), origin: pc('#eef0f3'), ewald: '#56cfe1', lim: '#8996ac', res: '#bda1ed', out: pc('#ffb547'), ray: pc('#8b94a3'), fadeOut: pc('#3a4049'), paper: pc('#0b0d10') };
 let DOT = DOT_LIGHT;
 let SC = SC_LIGHT;
 const D2R = Math.PI / 180;
@@ -30,6 +30,13 @@ const withIds = (runs: Omit<Run, 'id'>[]) => runs.map((r) => ({ ...r, id: nextId
 export function StrategySim({ sg, setSg, dark = false }: { sg: SpaceGroupEntry; setSg: (s: SpaceGroupEntry) => void; dark?: boolean }) {
   DOT = dark ? DOT_DARK : DOT_LIGHT;
   SC = dark ? SC_DARK : SC_LIGHT;
+  const [compact, setCompact] = useState(() => matchMedia('(max-width: 900px)').matches);
+  useEffect(() => {
+    const media = matchMedia('(max-width: 900px)');
+    const update = () => setCompact(media.matches);
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
   const { mountRef, ctx } = useScene(8.5);
   // a built-in CIF example supplies a real cell; it stays active only while its space group is selected
   const [exId, setExId] = useState<string | null>(null);
@@ -149,7 +156,7 @@ export function StrategySim({ sg, setSg, dark = false }: { sg: SpaceGroupEntry; 
     const rayGeo = new THREE.BufferGeometry();
     rayGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(MAX_RAYS * 6), 3));
     rayGeo.setDrawRange(0, 0);
-    const rays = new THREE.LineSegments(rayGeo, new THREE.LineBasicMaterial({ color: DOT.hit, transparent: true, opacity: 0.55 }));
+    const rays = new THREE.LineSegments(rayGeo, new THREE.LineBasicMaterial({ color: '#ff9566', transparent: true, opacity: 0.8 }));
     rays.frustumCulled = false;
     det.add(spots, rays);
     ctx.root.add(lab, xtal, det);
@@ -172,11 +179,11 @@ export function StrategySim({ sg, setSg, dark = false }: { sg: SpaceGroupEntry; 
     firstView.current = false;
     // the completeness panel and detector frame sit on the right, so move the scene a little to the left
     const right = new THREE.Vector3().crossVectors(dir.clone().negate(), new THREE.Vector3(0, 0, 1)).normalize();
-    ctx.controls.target.addScaledVector(right, 1.4 * RE);
+    if (!compact) ctx.controls.target.addScaledVector(right, 1.4 * RE);
     const span = 5 * RE + 1.2; // beam entry to the far side of the limiting sphere; the detector is drawn as a 2D frame, not in 3D
     ctx.camera.position.copy(ctx.controls.target).addScaledVector(dir, (dark ? 1.68 : 1.95) * span + 1);
     ctx.controls.update();
-  }, [ctx, RE, detDist, dark]);
+  }, [ctx, RE, detDist, dark, compact]);
 
   const limRef = useRef<THREE.Object3D | null>(null);
   const resRef = useRef<THREE.Object3D | null>(null);
@@ -190,7 +197,7 @@ export function StrategySim({ sg, setSg, dark = false }: { sg: SpaceGroupEntry; 
     // direct beam: on through the origin and out past the limiting sphere (the detector itself is the 2D frame)
     const beamTo = 2 * RE + 1.4;
     L.add(line([new THREE.Vector3(beamFrom, 0, 0), new THREE.Vector3(beamTo, 0, 0)], dark ? pc('#ffb547') : COL.beam, 0.9));
-    const bl = label('X-ray beam →', 'lbl lbl-axis'); bl.position.set(beamFrom + 0.4, 0, 0.14); L.add(bl);
+    const bl = label(compact ? 'X-ray →' : 'X-ray beam →', 'lbl lbl-axis'); bl.position.set(beamFrom + (compact ? 0.95 : 0.4), 0, compact ? 0.55 : 0.14); L.add(bl);
     const zA = Math.max(2.6, RE + 0.6);
     L.add(line([new THREE.Vector3(0, 0, -zA), new THREE.Vector3(0, 0, zA)], SC.axis, 0.9));
     const wl = label('ω axis', 'lbl lbl-axis'); wl.position.set(0, 0, zA + 0.15); L.add(wl);
@@ -203,7 +210,7 @@ export function StrategySim({ sg, setSg, dark = false }: { sg: SpaceGroupEntry; 
       const ew = new THREE.Mesh(new THREE.SphereGeometry(RE, 96, 64), new THREE.ShaderMaterial({
         uniforms: { col: { value: new THREE.Color(SC.ewald) } },
         vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',
-        fragmentShader: 'uniform vec3 col; varying vec3 vN; varying vec3 vV; void main(){ float rim = pow(1.0-abs(dot(normalize(vN),normalize(vV))), 2.2); gl_FragColor = vec4(col, 0.025 + 0.42*rim); }',
+        fragmentShader: 'uniform vec3 col; varying vec3 vN; varying vec3 vV; void main(){ float rim = pow(1.0-abs(dot(normalize(vN),normalize(vV))), 2.2); gl_FragColor = vec4(col, 0.065 + 0.52*rim); }',
         transparent: true, depthWrite: false, side: THREE.FrontSide,
       }));
       ew.position.set(-RE, 0, 0);
@@ -250,7 +257,7 @@ export function StrategySim({ sg, setSg, dark = false }: { sg: SpaceGroupEntry; 
         e1: new THREE.Vector3(-Math.sin(a), Math.cos(a), 0), e2: new THREE.Vector3(0, 0, 1),
       };
     }
-  }, [ctx, run?.det2t, run?.id, showEwald, showLim, RE, lambda, detDist]);
+  }, [ctx, run?.det2t, run?.id, showEwald, showLim, RE, lambda, detDist, compact]);
 
   // crystal: reciprocal points, resolution sphere, axes
   useEffect(() => {
@@ -425,7 +432,7 @@ export function StrategySim({ sg, setSg, dark = false }: { sg: SpaceGroupEntry; 
       const dc = cv?.getContext('2d');
       if (cv && dc) {
         const Wc = cv.width, Hc = cv.height, kq = Wc / 460;
-        dc.fillStyle = '#121316'; dc.fillRect(0, 0, Wc, Hc);
+        dc.fillStyle = '#18293b'; dc.fillRect(0, 0, Wc, Hc);
         const X = (u: number) => Wc / 2 + u * (Wc / 2 - 6), Y = (v: number) => Hc / 2 - v * (Hc / 2 - 6);
         if (det) {
           // resolution rings: cones of constant 2θ (constant d) around the beam, projected like the spots and labelled in Å;
@@ -478,12 +485,13 @@ export function StrategySim({ sg, setSg, dark = false }: { sg: SpaceGroupEntry; 
           }
         }
         dc.globalCompositeOperation = 'lighter';
+        const spotScale = kq * (cv.clientWidth < 250 ? 1.65 : 1);
         for (const g of glow.values()) {
           g.life = Math.max(0.22, g.life - dt / 1.6);
           const x = X(g.u), y = Y(g.v);
           if (g.life > 0.25) {
             // diffracting now: amber spot with a glow, fading out over ~1.5 s
-            const r = (3.4 + 3.4 * g.life) * kq;
+            const r = (3.4 + 3.4 * g.life) * spotScale;
             const gg = dc.createRadialGradient(x, y, 0, x, y, r * 4);
             gg.addColorStop(0, `rgba(255,170,90,${0.85 * g.life})`); gg.addColorStop(1, 'rgba(255,90,30,0)');
             dc.fillStyle = gg; dc.beginPath(); dc.arc(x, y, r * 4, 0, 7); dc.fill();
@@ -492,7 +500,7 @@ export function StrategySim({ sg, setSg, dark = false }: { sg: SpaceGroupEntry; 
           } else {
             // recorded earlier in this run: small neutral grey dot, no glow
             dc.fillStyle = 'rgba(150,158,170,.85)';
-            dc.beginPath(); dc.arc(x, y, 2.6 * kq, 0, 7); dc.fill();
+            dc.beginPath(); dc.arc(x, y, 2.6 * spotScale, 0, 7); dc.fill();
           }
         }
         dc.globalCompositeOperation = 'source-over';
@@ -533,22 +541,38 @@ export function StrategySim({ sg, setSg, dark = false }: { sg: SpaceGroupEntry; 
     </>
   ) : undefined;
 
-  return (
-    <SimShell
-      band={band}
-      theme={dark ? 'dark' : undefined}
-      title="Strategy & Completeness"
-      subtitle="Ewald sphere, goniometer runs and completeness in the lattice, Laue and point group"
-      canvas={<div ref={mountRef} className="three" />}
-      overlay={
-        <>
-          <div className="right-rail">
+  const detector = (
             <div className="det-frame">
               <div className="df-head"><b>Detector frame</b><span>2θ = {run?.det2t ?? 0}°</span></div>
               <canvas ref={detCv} width={720} height={562} />
               <div className="df-key"><span><i className="dk-now" />diffracting now</span><span><i className="dk-old" />recorded earlier in this run</span></div>
               <div className="df-foot"><span><i className="df-ring" />2θ<sub>max</sub> = {tthMax === null ? '–' : `${tthMax.toFixed(0)}°`}{tthMax !== null && Math.abs(run?.det2t ?? 0) - DET_HALF_W > tthMax ? ', beyond the panel: no reflection can reach the detector here' : tthMax !== null && tthMax > Math.abs(run?.det2t ?? 0) + DET_HALF_W ? ', partly off panel' : ''}</span><span>±{DET_HALF_W}° × ±{DET_HALF_H}°</span></div>
             </div>
+  );
+  const playback = (
+          <div className="sim-scrub">
+            <button className="dbtn play" onClick={() => setPlaying(!playing)}>{playing ? '❚❚' : '▶'}</button>
+            <div className="scrub-main">
+              <div className="scrub-head">
+                <span>Run {Math.min(sel, runs.length - 1) + 1} · {run?.axis === 'phi' ? 'φ' : 'ω'} = {angle.toFixed(0)}°</span>
+                <span className="muted">ω {cur.omega.toFixed(0)}° · χ {cur.chi.toFixed(0)}° · φ {cur.phi.toFixed(0)}°</span>
+              </div>
+              <input type="range" min={0} max={1} step={0.001} value={t} onChange={(e) => { setPlaying(false); setT(Number(e.target.value)); }} />
+            </div>
+            <Seg<'lab' | 'crystal'> value={view} onChange={setView} options={[['lab', 'Lab frame'], ['crystal', 'Crystal frame']]} />
+          </div>
+  );
+  return (
+    <SimShell
+      band={band}
+      theme={dark ? 'dark' : undefined}
+      title="Strategy & Completeness"
+      subtitle="Ewald sphere, goniometer runs and completeness in the lattice, Laue and point group"
+      canvas={<div className="scan-view"><div ref={mountRef} className="three" />{compact && <>{detector}{playback}</>}</div>}
+      overlay={
+        <>
+          <div className="right-rail">
+            {!compact && detector}
             {!dark && <div className="comp-hud">
               <div className="comp-head">Completeness <span className="muted">counted in</span></div>
               <div className="comp-big">
@@ -581,17 +605,7 @@ export function StrategySim({ sg, setSg, dark = false }: { sg: SpaceGroupEntry; 
               <span className="ss ss-dot"><b style={{ background: DOT.hit }} />on the Ewald sphere now</span>
             </div>
           </div>
-          <div className="sim-scrub">
-            <button className="dbtn play" onClick={() => setPlaying(!playing)}>{playing ? '❚❚' : '▶'}</button>
-            <div className="scrub-main">
-              <div className="scrub-head">
-                <span>Run {Math.min(sel, runs.length - 1) + 1} · {run?.axis === 'phi' ? 'φ' : 'ω'} = {angle.toFixed(0)}°</span>
-                <span className="muted">ω {cur.omega.toFixed(0)}° · χ {cur.chi.toFixed(0)}° · φ {cur.phi.toFixed(0)}°</span>
-              </div>
-              <input type="range" min={0} max={1} step={0.001} value={t} onChange={(e) => { setPlaying(false); setT(Number(e.target.value)); }} />
-            </div>
-            <Seg<'lab' | 'crystal'> value={view} onChange={setView} options={[['lab', 'Lab frame'], ['crystal', 'Crystal frame']]} />
-          </div>
+          {!compact && playback}
         </>
       }
       controlsLeft
