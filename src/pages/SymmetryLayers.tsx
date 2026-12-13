@@ -186,8 +186,9 @@ export function SymmetryLayers({ sg, setSg, wyckoff, elems, radiation }: {
     const onPtr = (e: React.PointerEvent) => {
       if (!big || (e.type === 'pointermove' && e.buttons !== 1)) return;
       const svg = e.currentTarget as SVGSVGElement;
-      const r = svg.getBoundingClientRect();
-      const x = ((e.clientX - r.left) / r.width) * 2.1 - 1.05, y = ((e.clientY - r.top) / r.height) * 2.1 - 1.05;
+      const transform = svg.getScreenCTM();
+      if (!transform) return;
+      const { x, y } = new DOMPoint(e.clientX, e.clientY).matrixTransform(transform.inverse());
       let best = g.nodes[0], bd = Infinity;
       for (const nd of g.nodes) { const d = (nd.p[0] - x) ** 2 + (nd.p[1] - y) ** 2; if (d < bd) { bd = d; best = nd; } }
       if (best && key(best.h) !== key(sel)) { setSel(best.h); if (e.type === 'pointerdown') { setPlaying(false); setStep(last); } }
