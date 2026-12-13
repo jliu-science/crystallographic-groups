@@ -91,6 +91,7 @@ export function AtlasPage({ sg, setSg, variant = 'table', focusElement }: { sg: 
       {variant === 'sun' ? (
         <div className="ax-field ax-sunf ax-duo">
           <div className="ax-sunw" onMouseLeave={() => setHover(null)}>
+            <div className="wheel-hint">Drag to rotate · Tap the outer ring to select a space group</div>
             <Sunburst cur={sg} show={show} lit={lit} filtered={!!(f || ql)} onHover={handleHover} onPick={handlePick} />
           </div>
           <SymElements3D sg={show3d} focusSymbol={pinEl} />
@@ -195,9 +196,35 @@ function Sunburst({ cur, show, lit, filtered, onHover, onPick }: {
     if (rot > 90 && rot < 270) rot += 180;
     return <g key={a.key + 't'} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})`} pointerEvents="none"><BarText t={a.label} size={size} fill={fill} /></g>;
   };
+  const spin = React.useRef({ id: -1, angle: 0, offset: 0, moved: false });
+  const [rotation, setRotation] = useState(0);
+  function angle(e: React.PointerEvent<SVGSVGElement>) {
+    const r = e.currentTarget.getBoundingClientRect();
+    return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI;
+  }
   const showSys = show.crystalSystem, showL = show.laueGroup, showP = show.pointGroup;
   return (
-    <svg viewBox={`0 0 ${S} ${S}`} className="ax-sunsvg">
+    <svg viewBox={`0 0 ${S} ${S}`} className="ax-sunsvg"
+      onPointerDown={e => {
+        if (!e.isPrimary) return;
+        const s = spin.current;
+        s.moved = false;
+        if (!matchMedia('(max-width:740px), (max-width:960px) and (max-height:540px)').matches) return;
+        s.id=e.pointerId; s.angle=angle(e); s.offset=rotation;
+      }}
+      onPointerMove={e => {
+        const s=spin.current;
+        if(s.id!==e.pointerId) return;
+        const delta=(angle(e)-s.angle+540)%360-180;
+        if(!s.moved && Math.abs(delta)<3) return;
+        if(!s.moved) e.currentTarget.setPointerCapture(e.pointerId);
+        s.moved=true;
+        setRotation(s.offset+delta);
+      }}
+      onPointerUp={e=>{if(spin.current.id===e.pointerId) spin.current.id=-1}}
+      onPointerCancel={()=>{spin.current.id=-1}}
+      onClickCapture={e=>{if(spin.current.moved)e.stopPropagation()}}>
+      <g transform={'rotate('+rotation+' '+c+' '+c+')'}>
       {sys.map((a, i) => (
         <g key={a.key} onMouseEnter={() => onHover(a.sgs[0])} onClick={() => onPick(a.sgs[0])}>
           <path d={seg(c, c, ring.sys[0] * R, ring.sys[1] * R, a.a0, a.a1, 0.002)} fill={a.key === showSys ? '#3a4250' : i % 2 ? '#232830' : '#2a3039'} />
@@ -226,6 +253,7 @@ function Sunburst({ cur, show, lit, filtered, onHover, onPick }: {
             onMouseEnter={() => onHover(s)} onClick={() => onPick(s)} style={{ cursor: 'pointer' }} />
         );
       })}
+      </g>
       <circle cx={c} cy={c} r={ring.sys[0] * R - 6} fill="#101923" stroke={pc('#2a2f37')} />
       <foreignObject x={c - 92} y={c - 92} width={184} height={184}>
         <div className="ax-core"><span className="n">No. {show.number}</span><b>{obs(show.hmPretty)}</b><small>of 230</small></div>
