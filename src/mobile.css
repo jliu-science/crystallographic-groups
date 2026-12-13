@@ -258,3 +258,8 @@
   & .steps {flex-wrap:wrap}
  }
 }
+@media (max-width: 740px), (max-width: 960px) and (max-height: 540px) {
+  html.look .bh .home .intro > h1,
+  html.look .bh .home #groups > .gk { display: none !important; }
+  html.look .bh .home #groups { padding-top: 0 !important; }
+}
