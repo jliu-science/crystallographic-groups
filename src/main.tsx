@@ -11,32 +11,17 @@ import App from './App.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App /><RotateHint />
+    <App />
   </StrictMode>
 );
-import { useEffect, useState } from 'react';
 
-function RotateHint() {
-  const [visible, setVisible] = useState(() =>
-    matchMedia('(max-width: 600px) and (orientation: portrait) and (pointer: coarse)').matches
-  );
-  useEffect(() => {
-    if (!visible) return;
-    const landscape = matchMedia('(orientation: landscape)');
-    const dismiss = () => setVisible(false);
-    landscape.addEventListener('change', dismiss);
-    const timer = window.setTimeout(dismiss, 6500);
-    return () => {
-      landscape.removeEventListener('change', dismiss);
-      window.clearTimeout(timer);
-    };
-  }, [visible]);
-  return visible ? (
-    <button className="rotate-hint" onClick={() => setVisible(false)}>
-      <svg width="33" height="33" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-        <rect x="4" y="10" width="24" height="15" rx="3"/><path d="M24 16v3M6 7Q15 -1 24 7m-5 0h5V2"/>
-      </svg>
-      <span>Rotate your phone for a wider view<small>Tap to stay in portrait</small></span>
-    </button>
-  ) : null;
-}
+;(()=>{
+ if(!matchMedia('(orientation: portrait) and (max-width: 740px) and (pointer: coarse)').matches || window.self!==window.top)return;
+ const guide=document.createElement('button');
+ guide.id='rotate-guide';
+ guide.type='button';
+ guide.style.cssText='position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;width:100%;height:100%;padding:16px;margin:0;border:none;border-radius:0;background:rgba(6,22,39,.42);color:white;text-align:center;touch-action:none;cursor:pointer;font:600 21px/1.3 system-ui';
+ guide.innerHTML='<span style="box-sizing:border-box;width:min(100%,310px);padding:23px 14px;border:1px solid #ffffff44;border-radius:20px;background:rgba(9,32,51,.93);box-shadow:0 16px 54px #00152544"><svg style="display:block;width:68px;height:56px;margin:0 auto 12px" viewBox="0 0 68 56" fill="none" stroke="#64e0ca" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="19" width="54" height="32" rx="6"/><path d="M53 32v6M14 13Q30 -4 49 12m-11 0h11V2"/></svg>Rotate your phone<span style="display:block;color:#d0e2ec;font:400 15px/1.5 system-ui;margin:6px 0 18px">Use landscape for a wider view.</span><span style="display:inline-block;background:#66dfcb;color:#09273a;padding:11px 26px;border-radius:22px;font:600 15px system-ui">Tap to continue</span></span>';
+ guide.onclick=()=>guide.remove();
+ document.body.append(guide);
+})();
