@@ -170,7 +170,7 @@ export function presets(lambda = 1.5418, dmin = 1): Record<string, { label: stri
     phi: { label: 'φ only · 1 run', note: 'one 360° φ scan: about half of the sphere', runs: [pRun(0, d)] },
     quarter: { label: '¼ sphere', note: '1 ω run (180°) at χ = 45°', runs: [wRun(0, d, 45)] },
     half: { label: '½ sphere', note: '2 ω runs at χ = 45°, φ = 0° and 180°', runs: [wRun(0, d, 45), wRun(180, d, 45)] },
-    full: { label: 'Full-sphere strategy', note: '3 φ runs, χ = 0°, −55°, +55°', runs: [pRun(0, d), pRun(-55, d), pRun(55, d)] },
+    full: { label: 'Full sphere', note: '3 φ runs, χ = 0°, −55°, +55°', runs: [pRun(0, d), pRun(-55, d), pRun(55, d)] },
   };
 }
 export const PRESETS = presets();
