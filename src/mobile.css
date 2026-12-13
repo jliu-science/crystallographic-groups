@@ -409,5 +409,66 @@ html.look:not(#z):not(#m) .sim.banded:has(.scan-view) .sim-copy {right:280px!imp
   html.look:not(#z):not(#m) .bh footer {margin-top:6px!important;gap:4px!important}
 }
 @media (min-width:901px) and (max-width:1200px) {
-  html.look:not(#z):not(#m) .sim.banded:has(.scan-view) .sim-copy {font-size:9px!important;right:272px!important}
+  html.look:not(#z):not(#m) .sim.banded:has(.scan-view) .sim-copy {font-size:11px!important;right:272px!important}
 }
+@media (min-width:1101px) {
+  html.look:not(#z):not(#m) .bh {
+    & .home {max-width:1580px;margin-inline:auto;row-gap:clamp(28px,4.3vh,48px)!important;padding-top:clamp(20px,3vh,38px)!important}
+    & .intro {gap:16px!important}
+    & .intro h1 {font-size:clamp(36px,3.15vw,52px)!important;line-height:1.08!important}
+    & .stage {min-height:clamp(310px,42vh,500px)!important}
+    & .menu {gap:clamp(16px,1.65vw,30px)!important;border-top:1px solid #cdd7db!important;padding-top:18px!important}
+    & .simx {gap:6px!important;padding:0!important}
+    & .simx > b {font-size:clamp(17px,1.4vw,21px)!important;line-height:1.25!important}
+    & .simx .ld {font-size:14px!important;line-height:1.45!important;margin-bottom:5px!important}
+    & .simx .thumb {height:clamp(105px,14vh,162px)!important;margin-top:auto!important}
+    & footer {margin-top:16px!important;padding-bottom:18px!important;gap:5px!important}
+    & footer > b {font-size:12px!important;line-height:1.5!important;color:#5d6c7c!important}
+  }
+}
+
+@media (min-width:1101px) {
+  html.look:not(#z):not(#m) .bh footer > :is(span,.cite) {color:#586878!important}
+  html.look:not(#z):not(#m) .bh footer .cite a {color:#435d72!important}
+  html.look:not(#z):not(#m) .sim.banded:has(.scan-view) .sim-copy {color:#586878!important}
+}
+@media (min-width:1101px) and (max-height:790px) {
+  html.look:not(#z):not(#m) .bh .home {row-gap:26px!important;padding-top:16px!important}
+  html.look:not(#z):not(#m) .bh footer {margin-top:9px!important;padding-block:6px 10px!important;gap:3px!important}
+}
+html.look:not(#z):not(#m) .bh .home > .menu {
+  border-bottom:0!important;
+  padding-bottom:6px!important;
+}
+html.look:not(#z):not(#m) .bh footer {border-top:0!important}
+@media (min-width:1101px) {
+  html.look:not(#z):not(#m) .bh footer {margin-top:6px!important;padding-top:8px!important}
+}
+@media (min-width:1101px) and (max-height:790px) {
+  html.look:not(#z):not(#m) .bh .stage {min-height:clamp(300px,40vh,320px)!important}
+}
+
+html.look:not(#z):not(#m) .bh footer::before {
+  content:"";display:block;flex:none;width:72px;height:1px;margin:0 auto 9px;
+  background:linear-gradient(90deg,transparent,#a6b6bf,transparent)
+}
+@media(max-width:1023px) {
+  html.look:not(#z):not(#m) .lx-copy {white-space:normal!important;max-width:100%;min-width:0;line-height:1.5;overflow-wrap:anywhere}
+  html.look:not(#z):not(#m) .labx .lx-read {flex-wrap:wrap!important;gap:8px}
+}
+
+/* Shared citation footer */
+html.look:not(#z):not(#m) .bh footer {
+  display:flex!important;flex-flow:column nowrap!important;align-items:center!important;
+  gap:5px!important;text-align:center!important;border-top:0!important;
+  padding-block:0 22px!important;font:400 12px/1.5 system-ui,sans-serif!important;color:#586878!important;
+}
+html.look:not(#z):not(#m) .bh footer::before {content:"";display:block;flex:none;width:72px;height:1px;margin:0 auto 9px;background:linear-gradient(90deg,transparent,#a6b6bf,transparent)}
+html.look:not(#z):not(#m) .bh footer > * {flex:none!important;margin:0!important;max-width:100%!important;overflow-wrap:anywhere;font-size:12px!important;line-height:1.5!important;color:#586878!important}
+html.look:not(#z):not(#m) .bh footer .cite-links {display:block!important;margin:3px 0 0!important}
+html.look:not(#z):not(#m) .bh footer .cite-copy {font:600 12px/1.5 system-ui!important;border:1px solid #b8c6cf!important;padding:1px 9px!important;background:#fff!important;border-radius:14px!important;color:#37556b!important;margin-left:6px!important}
+html.look:not(#z):not(#m) .bh footer a {color:#37556b!important;text-underline-offset:2px}
+html.look:not(#z):not(#m) .bh footer :is(.note,.tabular) {order:-1}
+html.look:not(#z):not(#m) .bh footer::before {order:-2}
+@media(max-width:700px){html.look:not(#z):not(#m) .bh footer > * {font-size:13px!important}}
+html.look:not(#z):not(#m) .bh footer {margin-top:15px!important}
