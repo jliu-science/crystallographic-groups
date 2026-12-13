@@ -278,3 +278,38 @@
     & .ax-filters button span {font-size:inherit;margin-left:2px}
   }
 }
+@media (max-width:740px), (max-width:960px) and (max-height:540px) {
+  html.look:not(#z):not(#m) .atx:not(.elx) .ax-top {
+    display:flex!important; flex-direction:column; align-items:stretch; gap:8px!important; padding:0 0 9px!important;
+    & > h1, & > p {display:none!important}
+    & > .lx-back {width:100%!important;max-width:none;box-sizing:border-box;margin:0!important;justify-content:flex-start}
+    & > .ax-tools {display:flex;flex-wrap:wrap;gap:7px;margin:0 12px!important;padding:0;min-width:0}
+    & .ax-tools input {width:100%!important;min-width:0;box-sizing:border-box;font-size:16px;min-height:38px}
+    & .ax-filters {display:flex;flex-wrap:wrap;gap:5px;width:100%;justify-content:flex-start}
+    & .ax-filters button {padding:6px 8px!important;font-size:13px!important;min-height:35px}
+    & .ax-filters button span {font-size:12px}
+  }
+  html.look .atx .sx-cap:not(.elx-cap) > span,
+  html.look .bh .home .simx .ld {display:none!important}
+}
+@media (max-width:740px), (max-width:960px) and (max-height:540px) {
+  html.look:not(#z):not(#m) .atx.ax-sun:has(.ax-duo):not(.bgx) {
+    display:flex!important;flex-direction:column;height:auto!important;overflow:visible!important;
+    & > .ax-top {display:contents!important}
+    & .ax-top > .lx-back {order:0;flex:none}
+    & > .ax-duo {order:1;display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto auto!important;height:auto!important;margin:6px!important;padding:0!important;width:auto!important;gap:0!important;flex:none}
+    & .ax-top > .ax-tools {order:2;margin:8px 12px!important}
+    & > .ax-insp {order:3}
+    & .ax-duo .sx {position:relative!important;grid-area:1/1!important;min-height:0!important;height:clamp(240px,41svh,380px)!important;padding:7px 10px!important;gap:4px!important}
+    & .ax-duo .sx-stage {min-height:95px!important}
+    & .ax-duo .sx-key, & .ax-duo .sx-k {display:none!important}
+    & .ax-duo .sx-cap {padding:4px 0!important;margin:0!important}
+    & .ax-duo .ax-sunw {grid-area:2/1!important;height:min(96vw,47svh)!important;min-height:0!important}
+    & .ax-duo .ax-sunsvg {width:100%!important;height:100%!important}
+    @media (orientation:landscape) {
+      & > .ax-duo {grid-template-columns:1fr 1fr!important;grid-template-rows:auto!important}
+      & .ax-duo .ax-sunw {grid-area:1/2!important}
+      & .ax-duo .sx, & .ax-duo .ax-sunw {height:max(250px,calc(100svh - 56px))!important}
+    }
+  }
+}
