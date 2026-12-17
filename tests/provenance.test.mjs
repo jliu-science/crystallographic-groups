@@ -169,3 +169,21 @@ test('User-facing theme switcher copy uses British English', () => {
   assert.ok(standalone.includes('Customise Colours…'));
   assert.ok(standalone.includes('Greyscale Print'));
 });
+
+test('Homepage uses minimalist two-line footer with concise Notices dialog linking provenance and third-party notices', () => {
+  const boldHome = fs.readFileSync(path.join(ROOT, 'src/pages/BoldHome.tsx'), 'utf8');
+  const modal = fs.readFileSync(path.join(ROOT, 'src/components/NoticesModal.tsx'), 'utf8');
+  const standalone = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+
+  assert.equal(boldHome.includes('<footer><span>Short quotations'), false);
+  assert.ok(boldHome.includes('<footer><p class="cite">'));
+  assert.ok(boldHome.includes('class="js-notices"'));
+  assert.ok(boldHome.includes('>Notices</a>'));
+
+  assert.ok(modal.includes('Scope &amp; teaching model.'));
+  assert.ok(modal.includes('PROVENANCE.md'));
+  assert.ok(modal.includes('THIRD-PARTY-NOTICES.md'));
+  assert.equal(modal.includes('Full licence texts'), false);
+  assert.ok(standalone.includes('js-notices'));
+  assert.ok(standalone.includes('THIRD-PARTY-NOTICES.md'));
+});
