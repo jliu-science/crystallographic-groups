@@ -212,7 +212,7 @@ export function ElementsPage({
           {/* Left: ITA periodic table of symmetry elements */}
           <div className="elx-table">
             <div className="elx-thead">
-              <span className="sx-k">Symbols after ITA Vol. A (schematic)</span>
+              <span className="sx-k">Independently drawn schematic symbols (standard crystallographic notation)</span>
               <span className="elx-tcount">{SYMMETRY_ELEMENTS.length} elements</span>
             </div>
             <div className="elx-groups">

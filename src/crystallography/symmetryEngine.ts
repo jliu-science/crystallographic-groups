@@ -558,10 +558,10 @@ export function generateSpaceGroupOperations(hallRaw: string): SeitzOp[] {
     }
     let rest = tok.slice(1);
 
-    // Axis symbol: x, y, z, ', ", *
+    // Axis symbol: x, y, z, ', ", = (Spglib alias for "), *
     let axis = '';
-    if (rest.length > 0 && ['x', 'y', 'z', "'", '"', '*'].includes(rest[0])) {
-      axis = rest[0];
+    if (rest.length > 0 && ['x', 'y', 'z', "'", '"', '=', '*'].includes(rest[0])) {
+      axis = rest[0] === '=' ? '"' : rest[0];
       rest = rest.slice(1);
     } else {
       // Hall default axis rules (IT Vol. B Table A1.4.2.4):
@@ -825,7 +825,7 @@ export interface CrystalAtom {
   alsoOps?: string[];
 }
 
-import { B_ISO, ELEMENTS, anomalous as anomTerms, f0 as formFactor, type ElementSym, type Radiation } from './scattering.ts';
+import { B_ISO, ELEMENTS, anomalous as anomTerms, f0 as formFactor, type DispersionPreset, type ElementSym } from './scattering.ts';
 
 export type MotifMode = 'bare' | 'single' | 'polar' | 'chiral';
 
@@ -843,7 +843,7 @@ export function buildUnitCellAtoms(
   wyckoff: Vec3,
   motifSpread = 1.0,
   elems?: [ElementSym, ElementSym, ElementSym],
-  radiation: Radiation = 'Cu'
+  dispersionPreset: DispersionPreset = 'strong'
 ): CrystalAtom[] {
   if (motifMode === 'bare') {
     // centring vectors from the group's own operations (A-centred Amm2 … must not fall back to the oS default C)
@@ -921,8 +921,8 @@ export function buildUnitCellAtoms(
           ...(elems ? {
             el: elems[fIdx],
             f0: ELEMENTS[elems[fIdx]].Z,
-            fPrime: anomTerms(elems[fIdx], radiation)[0],
-            fDoublePrime: anomTerms(elems[fIdx], radiation)[1],
+            fPrime: anomTerms(elems[fIdx], dispersionPreset)[0],
+            fDoublePrime: anomTerms(elems[fIdx], dispersionPreset)[1],
           } : {}),
         });
       }

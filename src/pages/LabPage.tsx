@@ -94,7 +94,7 @@ export function LabPage({ sg, setSg, m, loadExample, hoverOp, onHoverOp, crystal
       </aside>
 
       <section className="lx-stage lx-right">
-        <div className="lx-cap"><b>Diffraction</b><span>spot area ∝ |F|²</span></div>
+        <div className="lx-cap"><b>Diffraction</b><span>spot area ∝ |F|² (illustrative scattering)</span></div>
         {pattern}
       </section>
 

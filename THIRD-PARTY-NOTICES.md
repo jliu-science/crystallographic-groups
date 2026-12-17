@@ -9,13 +9,15 @@ The standalone `index.html` bundles the following third-party software and fonts
 | Inter (via @fontsource/inter) | 5.3.1 | SIL OFL 1.1 |
 | Newsreader (via @fontsource/newsreader) | 5.3.1 | SIL OFL 1.1 |
 | IBM Plex Mono (via @fontsource/ibm-plex-mono) | 5.3.2 | SIL OFL 1.1 |
+| Spglib `database/spg.csv` | commit `036dd9b270b38890ea1b23b848a1aad3cc3f5ac3` | BSD-3-Clause |
+| IUCr Online Dictionary of Crystallography (7 short quotations) | 6 entries (`Bravais_lattice`, `Point_symmetry`, `Space_group`, `Point_group`, `Laue_class`, `Friedel's_law`) | CC BY 4.0 |
 
 ## three.js
 
 ```
 The MIT License
 
-Copyright © 2010-2026 three.js authors
+Copyright © 2010-2025 three.js authors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -355,3 +357,40 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
+
+## Spglib space-group database (`database/spg.csv`)
+
+Upstream source: `https://github.com/spglib/spglib/blob/036dd9b270b38890ea1b23b848a1aad3cc3f5ac3/database/spg.csv` (pinned commit `036dd9b270b38890ea1b23b848a1aad3cc3f5ac3`).
+
+```text
+Copyright (c) 2024, Spglib team
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+* Redistributions of source code must retain the above copyright
+  notice, this list of conditions and the following disclaimer.
+* Redistributions in binary form must reproduce the above copyright
+  notice, this list of conditions and the following disclaimer in the
+  documentation and/or other materials provided with the distribution.
+* Neither the name of the <organization> nor the
+  names of its contributors may be used to endorse or promote products
+  derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL <COPYRIGHT
+HOLDER> BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+## IUCr Online Dictionary of Crystallography (seven short quotations)
+
+Seven short quotations in `src/pages/defs.tsx` and `README.md` are reproduced from the International Union of Crystallography (IUCr) Online Dictionary of Crystallography (`https://dictionary.iucr.org/Online_Dictionary_of_Crystallography:About`), licensed under Creative Commons Attribution 4.0 International (`https://creativecommons.org/licenses/by/4.0/`). Bracketed markers (`[…]`, `[Friedel’s law]`) indicate edits where a quotation was shortened or clarified. Independently drawn diagrams and SVG symmetry symbols are original project artwork and are not quoted or reproduced from third-party publications.

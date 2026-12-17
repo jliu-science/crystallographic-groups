@@ -17,6 +17,7 @@ Suggested attribution:
 
 The CC BY 4.0 licence applies only to material made by the author. It does not cover:
 
-- Short quotations from the IUCr Online Dictionary of Crystallography and data or definitions taken from *International Tables for Crystallography* (Vol. A and Vol. C). These are cited at the point of use and remain the property of the International Union of Crystallography.
-- Third-party libraries and fonts bundled into the standalone `index.html`; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+- Seven short quotations from the IUCr Online Dictionary of Crystallography (`https://dictionary.iucr.org`), which are reproduced with attribution under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (with any omissions or clarificatory brackets explicitly marked).
+- Space-group Hall symbols and metadata from Spglib `database/spg.csv` (`BSD-3-Clause`), and third-party libraries and fonts bundled into the standalone `index.html`; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and [PROVENANCE.md](PROVENANCE.md).
 - Trademarks and product names, which belong to their owners and are used only to identify the products.
+- Note: No tables, scattering coefficients, or figures from *International Tables for Crystallography* or CCDC/CSD are redistributed in this repository. All diagrams, symmetry-element symbols, and teaching scattering curves are independently authored.

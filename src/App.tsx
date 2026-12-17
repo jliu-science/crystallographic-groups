@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { SPACE_GROUP_BY_NUMBER } from './crystallography/spaceGroups230.ts';
 import { buildUnitCellAtoms, type MotifMode } from './crystallography/symmetryEngine.ts';
-import type { ElementSym, Radiation } from './crystallography/scattering.ts';
+import type { DispersionPreset, ElementSym } from './crystallography/scattering.ts';
 import type { SpaceGroupEntry, Vec3 } from './crystallography/types.ts';
 import { EXAMPLES, groupModel } from './lib/model.ts';
 import { BackgroundPage } from './pages/BackgroundPage.tsx';
@@ -40,7 +40,7 @@ export default function App() {
   const [slice, setSlice] = useState<Slice>(first.slice);
   const [anomalous, setAnomalous] = useState(false);
   const [elems, setElems] = useState<[ElementSym, ElementSym, ElementSym]>(['Br', 'C', 'O']);
-  const [radiation, setRadiation] = useState<Radiation>('Cu');
+  const [radiation, setRadiation] = useState<DispersionPreset>('strong');
   const [hoverOp, setHoverOp] = useState<string | null>(null);
 
   useEffect(() => {

@@ -123,7 +123,7 @@ export function ReciprocalLayer({ m, atoms, slice, onSlice, anomalous, onAnomalo
       <div className="card-head">
         <div>
           <h2>Diffraction pattern · one reciprocal-lattice layer</h2>
-          <p>Spot area ∝ |F(hkl)|². Click a spot to see its equivalents.</p>
+          <p>Spot area ∝ |F(hkl)|² from an illustrative synthetic scattering model (equivalences and absences are exact). Click a spot to see its equivalents.</p>
         </div>
       </div>
       <div className="controls">
@@ -134,9 +134,9 @@ export function ReciprocalLayer({ m, atoms, slice, onSlice, anomalous, onAnomalo
             </button>
           ))}
         </div>
-        <label className="toggle">
+        <label className="toggle" title="Uncalibrated synthetic dispersion preset; illustrates how Friedel’s law breaks in non-centrosymmetric crystals">
           <input type="checkbox" checked={anomalous} onChange={(e) => onAnomalous(e.target.checked)} />
-          Anomalous scattering
+          Anomalous scattering (illustrative)
         </label>
         <label className="toggle">
           <input type="checkbox" checked={showAbs} onChange={(e) => setShowAbs(e.target.checked)} />
@@ -212,8 +212,8 @@ export function ReciprocalLayer({ m, atoms, slice, onSlice, anomalous, onAnomalo
               <> is systematically absent, caused by the <b>{pickSpot.absent.causedByOp ? ob(describeOp(pickSpot.absent.causedByOp)) : ''}</b> <span className="mono">({pickSpot.absent.causedByOp?.xyz})</span>.</>
             ) : (
               <>
-                {' '}· relative I = {(pickSpot.rel * 100).toFixed(1)}%
-                {mate && <> · Friedel mate ({ob(fmt(mate.hkl))}): {(mate.rel * 100).toFixed(1)}%</>}
+                {' '}· illustrative relative I = {(pickSpot.rel * 100).toFixed(1)}%
+                {mate && <> · Friedel mate ({ob(fmt(mate.hkl))}): {(mate.rel * 100).toFixed(1)}% <span className="muted">(synthetic model)</span></>}
                 <More label="Why these rings?"><p>In this layer the lattice makes <b className="c-lat">{inLayer(orbitH)}</b> spots geometrically equivalent, but only{' '}
                 <b className={anomalous ? 'c-pt' : 'c-laue'}>{inLayer(orbitI)}</b> of them are guaranteed equal in intensity
                 {anomalous ? ' (point group, Friedel’s law broken).' : ' (Laue group).'}</p></More>

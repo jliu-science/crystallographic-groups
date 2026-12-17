@@ -4,7 +4,7 @@ import { ob, obs } from '../lib/ob.tsx';
 import type { CrystalAtom, MotifMode } from '../crystallography/symmetryEngine.ts';
 import type { SeitzOp, Vec3 } from '../crystallography/types.ts';
 import { describeOp, KIND_COLOR, type GroupModel } from '../lib/model.ts';
-import { ELEMENT_LIST, ELEMENTS, type ElementSym, type Radiation } from '../crystallography/scattering.ts';
+import { ELEMENT_LIST, ELEMENTS, type DispersionPreset, type ElementSym } from '../crystallography/scattering.ts';
 
 type View = 'c' | 'b' | 'a';
 
@@ -19,8 +19,8 @@ interface Props {
   onHoverOp: (id: string | null) => void;
   elems: [ElementSym, ElementSym, ElementSym];
   onElems: (e: [ElementSym, ElementSym, ElementSym]) => void;
-  radiation: Radiation;
-  onRadiation: (r: Radiation) => void;
+  radiation: DispersionPreset;
+  onRadiation: (r: DispersionPreset) => void;
 }
 
 const SIZE = 420;
@@ -141,12 +141,12 @@ export function RealSpace({ m, atoms, motif, onMotif, wyckoff, onWyckoff, hoverO
               </select>
             </label>
           ))}
-          <div className="seg" aria-label="Radiation">
-            {(['Cu', 'Mo'] as Radiation[]).map((r) => (
-              <button key={r} className={radiation === r ? 'on' : ''} onClick={() => onRadiation(r)}>{r} Kα</button>
+          <div className="seg" aria-label="Illustrative dispersion preset">
+            {([['strong', 'Strong f″'], ['weak', 'Weak f″']] as [DispersionPreset, string][]).map(([r, label]) => (
+              <button key={r} className={radiation === r ? 'on' : ''} onClick={() => onRadiation(r)} title="Uncalibrated synthetic dispersion preset">{label}</button>
             ))}
           </div>
-          <span className="muted fine">f″ = {elems.slice(0, motif === 'single' ? 1 : motif === 'polar' ? 2 : 3).map((el) => `${ELEMENTS[el][radiation][1].toFixed(2)} (${el})`).join(', ')}</span>
+          <span className="muted fine" title="Uncalibrated synthetic teaching model — not International Tables Vol. C coefficients">Illustrative f″ (synthetic): {elems.slice(0, motif === 'single' ? 1 : motif === 'polar' ? 2 : 3).map((el) => `${ELEMENTS[el][radiation][1].toFixed(2)} (${el})`).join(', ')}</span>
         </div>
       )}
 

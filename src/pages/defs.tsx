@@ -17,7 +17,7 @@ export function CrysAlisNote({ m }: { m: GroupModel }) {
   );
 }
 
-export const DEFS: Record<NodeId, { title: string; color: string; quote?: string; src?: [string, string]; body: (m: GroupModel) => React.ReactNode }> = {
+export const DEFS: Record<NodeId, { title: string; color: string; quote?: string; src?: [string, string]; editNote?: string; body: (m: GroupModel) => React.ReactNode }> = {
   lattice: {
     title: 'Lattice',
     color: 'var(--lat)',
@@ -33,8 +33,9 @@ export const DEFS: Record<NodeId, { title: string; color: string; quote?: string
   H: {
     title: 'Lattice group (point group of the lattice, holohedry)',
     color: 'var(--lat)',
-    quote: 'The point symmetry, or point group, of a lattice is the group of linear mappings … that map the vector lattice L onto itself.',
-    src: ['Point symmetry · Holohedry', 'https://dictionary.iucr.org/Holohedry'],
+    quote: 'The point symmetry, or point group, of a lattice is the group of linear mappings […] that map the vector lattice L onto itself.',
+    src: ['Point symmetry', 'https://dictionary.iucr.org/Point_symmetry'],
+    editNote: 'edited: parenthetical “(symmetry operations, isometries)” omitted',
     body: (m) => <>“Lattice group” is not itself an IUCr term; the dictionary calls it the point group of the lattice; its geometric class is a <i>holohedry</i>. There are 7: 1̄, 2/m, mmm, 3̄m, 4/mmm, 6/mmm, m3̄m. It depends only on the lattice (its metric and centring type: on hexagonal axes hP and hR share the same cell and are told apart by the −h+k+l = 3n condition), not on the atoms. Indexing gives an apparent lattice group; a pseudo-symmetric cell (β ≈ 90°, say) is only confirmed by the intensities (Rint). Here it is <b className="mono c-lat">{m.holoPretty}</b>. A crystal whose point group equals the lattice group is called holohedral.</>,
   },
   G: {
@@ -71,8 +72,9 @@ export const DEFS: Record<NodeId, { title: string; color: string; quote?: string
   ano: {
     title: 'Intensities with anomalous scattering',
     color: 'var(--pt)',
-    quote: 'Friedel’s law … is true either if the crystal is centrosymmetric or if no resonant scattering is present.',
+    quote: '[Friedel’s law] is true either if the crystal is centrosymmetric or if no resonant scattering is present.',
     src: ["Friedel's law", "https://dictionary.iucr.org/Friedel's_law"],
+    editNote: 'edited: “[Friedel’s law]” replaces “This”',
     body: (m) => <>With resonant scattering, I(hkl) and I(h̄k̄l̄) can differ in a non-centrosymmetric crystal. The intensities then show the point group <b className="mono c-pt">{m.pgPretty}</b>, which is what makes absolute structure (Flack parameter) possible.</>,
   },
   int: {
@@ -92,7 +94,18 @@ export function Definition({ id, m }: { id: NodeId; m: GroupModel }) {
       {d.quote && (
         <p style={{ fontSize: 13.5, fontStyle: 'italic', color: 'var(--ink)', marginBottom: 8 }}>
           “{d.quote}”{' '}
-          {d.src && <a href={d.src[1]} target="_blank" rel="noreferrer" style={{ fontStyle: 'normal', fontSize: 12, color: 'var(--muted)' }}>IUCr dictionary: {d.src[0]} ↗</a>}
+          {d.src && (
+            <span style={{ fontStyle: 'normal', fontSize: 12, color: 'var(--muted)' }}>
+              <a href={d.src[1]} target="_blank" rel="noreferrer">
+                IUCr Online Dictionary of Crystallography: {d.src[0]} ↗
+              </a>
+              {' · '}
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+                CC BY 4.0
+              </a>
+              {d.editNote ? ` (${d.editNote})` : ''}
+            </span>
+          )}
         </p>
       )}
       <p className="ink2" style={{ fontSize: 13.5 }}><Ob>{d.body(m)}</Ob></p>

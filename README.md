@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25011478.svg)](https://doi.org/10.5281/zenodo.25011478)
 
-An interactive teaching simulator for the four symmetry groups that matter when you collect and process single-crystal diffraction data. Definitions follow the IUCr Online Dictionary of Crystallography and *International Tables for Crystallography* Vol. A (6th ed.).
+An interactive teaching simulator for the four symmetry groups that matter when you collect and process single-crystal diffraction data. Short quoted definitions are reproduced from the IUCr Online Dictionary of Crystallography ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)); standard crystallographic conventions follow *International Tables for Crystallography* Vol. A (cited as a reference work, with all explanatory text, teaching scattering approximations, and procedural symmetry graphics independently authored).
 
 Double-click `index.html`: a single self-contained file, no server needed, runs offline.
 
@@ -39,25 +39,25 @@ Example, P4₁ (No. 76): H = 4/mmm (order 16), L = 4/m (order 8), P = 4 (order 4
 
 **Lattice group** (point group of the lattice, holohedry)
 
-> "The point symmetry, or point group, of a lattice is the group of linear mappings … that map the vector lattice L onto itself." (IUCr dictionary: *Point symmetry*, *Holohedry*)
+> "The point symmetry, or point group, of a lattice is the group of linear mappings […] that map the vector lattice L onto itself." ([IUCr Online Dictionary: Point symmetry](https://dictionary.iucr.org/Point_symmetry) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); edited: parenthetical omitted)
 
 "Lattice group" is not itself an IUCr term; the dictionary calls it the point group of the lattice; its geometric class is a holohedry. There are 7: 1̄, 2/m, mmm, 3̄m, 4/mmm, 6/mmm, m3̄m. It depends only on the lattice (its metric and centring type: on hexagonal axes hP and hR share the same cell and are told apart by the −h+k+l = 3n condition), not on the atoms. Indexing gives an apparent lattice group; a pseudo-symmetric cell (β ≈ 90°, say) is only confirmed by the intensities (Rint). A crystal whose point group equals the lattice group is called holohedral.
 
 **Space group**
 
-> "The symmetry group of a three-dimensional crystal pattern is called its space group." (IUCr dictionary: *Space group*)
+> "The symmetry group of a three-dimensional crystal pattern is called its space group." ([IUCr Online Dictionary: Space group](https://dictionary.iucr.org/Space_group) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))
 
 It contains all lattice translations T plus every operation that maps the whole crystal onto itself, including screw axes and glide planes, whose translation parts are fractions of a lattice vector. T is a normal subgroup and G/T is isomorphic to the point group. There are 230 types.
 
 **Point group** (crystal class)
 
-> "A point group is a group of symmetry operations all of which leave at least one point unmoved." (IUCr dictionary: *Point group*)
+> "A point group is a group of symmetry operations all of which leave at least one point unmoved." ([IUCr Online Dictionary: Point group](https://dictionary.iucr.org/Point_group) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))
 
 Obtained from the space group by dropping all translation parts: a 2₁ screw becomes a 2-fold rotation, a c-glide becomes a mirror. There are 32 crystallographic point groups. It decides morphology and physical properties (piezoelectricity, optical activity, polarity).
 
 **Laue class**
 
-> "The Laue classes are eleven geometric crystal classes containing centrosymmetric crystallographic types of point groups and their subgroups." (IUCr dictionary: *Laue class*)
+> "The Laue classes are eleven geometric crystal classes containing centrosymmetric crystallographic types of point groups and their subgroups." ([IUCr Online Dictionary: Laue class](https://dictionary.iucr.org/Laue_class) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))
 
 The point group with an inversion centre added. Because of Friedel's law, this is the symmetry the intensities show, so it is the group you normally merge data in (and the group CrysAlisPro reports Rint for). When anomalous differences are needed (absolute structure, SAD phasing), keep Friedel mates separate during merging. There are 11.
 
@@ -103,6 +103,6 @@ npm.cmd run build   # rebuilds the standalone index.html and dist/index.html
 
 ## Licence
 
-Code: [MIT](LICENSE). Texts and figures: [CC BY 4.0](CONTENT-LICENSE.md). Quotations from the IUCr Online Dictionary and *International Tables* are cited where used and are not covered by these licences. Bundled libraries and fonts keep their own licences, see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Code: [MIT](LICENSE). Texts and figures: [CC BY 4.0](CONTENT-LICENSE.md). Seven short quotations from the IUCr Online Dictionary of Crystallography carry their own [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution with edits marked; space-group Hall symbols come from Spglib (`BSD-3-Clause`). No tables or figures from *International Tables* or CCDC/CSD are redistributed. Bundled libraries, fonts, and Spglib notices appear in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and [PROVENANCE.md](PROVENANCE.md).
 
 © 2026 J. Liu

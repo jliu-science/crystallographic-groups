@@ -16,10 +16,13 @@ if (!fs.existsSync(jsPath)) {
 
 const rawJs = fs.readFileSync(jsPath, 'utf-8');
 const rawCss = fs.existsSync(cssPath) ? fs.readFileSync(cssPath, 'utf-8') : '';
+const noticesPath = path.resolve(rootDir, 'THIRD-PARTY-NOTICES.md');
+const rawNotices = fs.existsSync(noticesPath) ? fs.readFileSync(noticesPath, 'utf-8') : '';
 
 // Prevent premature </script> or </style> closing tags when inlined into HTML
 const safeJs = rawJs.replace(/<\/script/gi, '<\\/script');
 const safeCss = rawCss.replace(/<\/style/gi, '<\\/style');
+const safeNotices = rawNotices.replace(/<\/script/gi, '<\\/script');
 
 // Syntax-validate the inlined JS via Node's V8 parser to guarantee zero corruption
 new vm.Script(safeJs, { filename: 'inlined-bundle.js' });
@@ -34,6 +37,9 @@ const standaloneHtml = [
   '    <style>',
   safeCss,
   '    </style>',
+  '    <script type="text/plain" id="third-party-notices" data-provenance="bundled-licences">',
+  safeNotices,
+  '    </script>',
   '    <script>window.goatcounter={path:function(){return location.pathname+location.search+location.hash}};addEventListener(\'hashchange\',function(){var g=window.goatcounter;if(g&&g.count)g.count({path:location.pathname+location.search+location.hash})})</script>',
   '    <script data-goatcounter="https://jliu-science.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>',
   '  </head>',

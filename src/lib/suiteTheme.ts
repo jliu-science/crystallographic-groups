@@ -86,7 +86,7 @@ const PALETTES: SuitePalette[] = [
     }
   },
   {
-    id: 'monochrome-lab', group: 'daylight', name: 'Grayscale Print', surface: 'light', plotMode: 'light',
+    id: 'monochrome-lab', group: 'daylight', name: 'Greyscale Print', surface: 'light', plotMode: 'light',
     swatches: ['#f6f6f7', '#e6e7ea', '#1f2328', '#111317', '#6e7781'],
     vars: {
       '--st-paper': '#f6f6f7', '--st-band': '#ffffff', '--st-paper-2': '#ececef',
@@ -705,9 +705,9 @@ function ensureInitialized() {
   wrapEl.className = 'theme-wrap';
   wrapEl.id = 'themeWrap';
   wrapEl.innerHTML = `
-    <button type="button" id="colorBtn" class="color-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="colorMenu" title="Theme colors">
+    <button type="button" id="colorBtn" class="color-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="colorMenu" title="Theme colours">
       <span class="color-quad" aria-hidden="true"><i data-q="0"></i><i data-q="1"></i><i data-q="2"></i><i data-q="3"></i></span>
-      <span class="color-label">Colors</span>
+      <span class="color-label">Colours</span>
       <span class="color-caret" aria-hidden="true">▾</span>
     </button>`;
 
@@ -715,7 +715,7 @@ function ensureInitialized() {
   menuEl.id = 'colorMenu';
   menuEl.className = 'color-menu';
   menuEl.setAttribute('role', 'menu');
-  menuEl.setAttribute('aria-label', 'Theme Colors');
+  menuEl.setAttribute('aria-label', 'Theme Colours');
   menuEl.hidden = true;
   document.body.appendChild(menuEl);
 
@@ -736,7 +736,7 @@ function ensureInitialized() {
   }).join('<div class="pal-sep"></div>') + `
     <div class="pal-sep"></div>
     <div class="pal-foot">
-      <button type="button" class="pal-custom-btn" id="palCustomBtn" aria-expanded="false">Customize Colors…</button>
+      <button type="button" class="pal-custom-btn" id="palCustomBtn" aria-expanded="false">Customise Colours…</button>
       <button type="button" class="pal-reset-btn" id="palResetBtn">Reset</button>
     </div>
     <div class="custom-panel" id="customPanel" hidden>

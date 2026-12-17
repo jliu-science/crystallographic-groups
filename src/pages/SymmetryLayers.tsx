@@ -5,7 +5,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ob, obs } from '../lib/ob.tsx';
 import { buildUnitCellAtoms, computeReflectionIntensity, diagnoseExtinction, type MotifMode } from '../crystallography/symmetryEngine.ts';
 import type { Matrix3x3, SpaceGroupEntry, Vec3 } from '../crystallography/types.ts';
-import type { ElementSym, Radiation } from '../crystallography/scattering.ts';
+import type { DispersionPreset, ElementSym } from '../crystallography/scattering.ts';
 import { groupModel } from '../lib/model.ts';
 import { cartOps } from '../lib/sym3d.ts';
 import { SgBig, SimShell } from '../components/SimShell.tsx';
@@ -101,7 +101,7 @@ function glyph(order: number, r: number, color: string) {
 }
 
 export function SymmetryLayers({ sg, setSg, wyckoff, elems, radiation }: {
-  elems: [ElementSym, ElementSym, ElementSym]; radiation: Radiation;
+  elems: [ElementSym, ElementSym, ElementSym]; radiation: DispersionPreset;
   sg: SpaceGroupEntry; setSg: (s: SpaceGroupEntry) => void; motif: MotifMode; setMotif: (m: MotifMode) => void;
   wyckoff: Vec3; loadExample: (i: number) => void;
 }) {
@@ -308,8 +308,8 @@ export function SymmetryLayers({ sg, setSg, wyckoff, elems, radiation }: {
   );
   const bandTools = (
     <>
-      {([['Anomalous', anomalous, setAnomalous], ['Check intensities', check, setCheck]] as [string, boolean, (b: boolean) => void][]).map(([lab, v, set]) => (
-        <button key={lab} className={`sb-chip ${v ? 'on' : ''}`} aria-pressed={v} onClick={() => set(!v)} title={lab === 'Anomalous' ? 'Add anomalous scattering (f″) to the spot intensities. In a non-centrosymmetric crystal Friedel mates may then differ; with Check intensities, red rings mark the differences for this structure and reflection.' : 'Ring in red every equivalent that is not as strong as spot 1.'}><i aria-hidden />{lab}</button>
+      {([['Anomalous (illustrative)', anomalous, setAnomalous], ['Check intensities', check, setCheck]] as [string, boolean, (b: boolean) => void][]).map(([lab, v, set]) => (
+        <button key={lab} className={`sb-chip ${v ? 'on' : ''}`} aria-pressed={v} onClick={() => set(!v)} title={lab.startsWith('Anomalous') ? 'Add illustrative synthetic anomalous dispersion (f″) to the spot intensities. In a non-centrosymmetric crystal Friedel mates may then differ; with Check intensities, red rings mark the differences for this structure and reflection.' : 'Ring in red every equivalent that is not as strong as spot 1.'}><i aria-hidden />{lab}</button>
       ))}
     </>
   );
@@ -378,7 +378,7 @@ export function SymmetryLayers({ sg, setSg, wyckoff, elems, radiation }: {
           </div>
           {n > 1 && (
             <div className="info-block">
-              <div className="story-step">Where {obs(groupSym)} sends ({fmt(sel)})</div>
+              <div className="story-step">Where {obs(groupSym)} sends ({fmt(sel)}) · illustrative synthetic intensities</div>
               <ol className="oplist">
                 {ops.map((o, k) => (
                   <li key={k} className={`${k <= step ? 'on' : ''} ${k === step ? 'cur' : ''}`} onClick={() => { setPlaying(false); setStep(k); }}>
@@ -400,7 +400,7 @@ export function SymmetryLayers({ sg, setSg, wyckoff, elems, radiation }: {
       }
       guide={
         <>
-          <p>Each photo is one plane of the reciprocal lattice, like a precession photograph: hk0 holds all reflections with l = 0, and so on. A spot's size is its intensity; tiny rings mark systematic absences.</p>
+          <p>Each photo is one plane of the reciprocal lattice, like a precession photograph: hk0 holds all reflections with l = 0, and so on. Spot sizes and the 0–100 intensity values use an illustrative synthetic scattering model; equivalence orbits and systematic absences are exact.</p>
           <p>Pick a spot (spot 1). Every operation of the chosen group sends it to an equivalent reflection. Copies that stay in the photo are ringed; dashed rings come from operations that reverse handedness. The mirror lines and rotation points of the layer appear as their operations are used.</p>
           <p>Check intensities compares each equivalent with spot 1. With the Laue group they all match (apart from anomalous scattering); with the lattice group of a lower Laue class some do not, and are ringed in red.</p>
         </>

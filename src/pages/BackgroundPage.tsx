@@ -140,7 +140,20 @@ export function BackgroundPage({ sg, setSg, loadExample }: { sg: SpaceGroupEntry
         <p className="bgx-crys">Crystal = <button onClick={() => setPick('lattice')}>lattice {sg.bravais}</button> + <button onClick={() => setPick('basis')}>basis</button></p>
         <section className="bgx-def">
           <h2 style={{ color: d.color }}>{d.title}</h2>
-          {d.quote && <p className="bgx-q">“{d.quote}”{d.src && <> <a href={d.src[1]} target="_blank" rel="noreferrer">IUCr: {d.src[0]} ↗</a></>}</p>}
+          {d.quote && (
+            <p className="bgx-q">
+              “{d.quote}”
+              {d.src && (
+                <>
+                  {' '}
+                  <a href={d.src[1]} target="_blank" rel="noreferrer">IUCr Online Dictionary: {d.src[0]} ↗</a>
+                  {' · '}
+                  <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>
+                  {d.editNote ? ` (${d.editNote})` : ''}
+                </>
+              )}
+            </p>
+          )}
           <p><Ob>{d.body(m)}</Ob></p>
         </section>
         {selG && (
