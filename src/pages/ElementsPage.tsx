@@ -90,12 +90,16 @@ export function ElementsPage({
   // Playback state for Explore mode
   const [step, setStep] = useState(1);
   const [playCycle, setPlayCycle] = useState(true);
+  const [paused, setPaused] = useState(false);
+  const [stepSettled, setStepSettled] = useState(false);
   const [animEpoch, setAnimEpoch] = useState(0);
   const [helpOpen, setHelpOpen] = useState(false);
 
   // Playback state for Compare mode
   const [cmpStep, setCmpStep] = useState(1);
   const [cmpPlay, setCmpPlay] = useState(true);
+  const [cmpPaused, setCmpPaused] = useState(false);
+  const [cmpSettled, setCmpSettled] = useState(false);
   const [cmpEpoch, setCmpEpoch] = useState(0);
 
   const spec = ELEMENT_BY_ID.get(selId) ?? SYMMETRY_ELEMENTS[0];
@@ -104,11 +108,16 @@ export function ElementsPage({
   const rightSpec = ELEMENT_BY_ID.get(pair.rightId)!;
   const cmpMax = Math.max(leftSpec.cycleSteps, rightSpec.cycleSteps);
 
+  const isPlaying = !paused && (playCycle || !stepSettled);
+  const cmpIsPlaying = !cmpPaused && (cmpPlay || !cmpSettled);
+
   const pickElement = useCallback((id: string) => {
     setSelId(id);
     setMode('explore');
     setStep(1);
     setPlayCycle(true);
+    setPaused(false);
+    setStepSettled(false);
     setAnimEpoch((e) => e + 1);
   }, []);
 
@@ -118,36 +127,87 @@ export function ElementsPage({
     }
   }, [initialElement, pickElement]);
 
+  const toggleExplorePlay = useCallback(() => {
+    if (isPlaying) {
+      setPaused(true);
+    } else {
+      setPaused(false);
+      setPlayCycle(true);
+      setStepSettled(false);
+    }
+  }, [isPlaying]);
+
+  const toggleCmpPlay = useCallback(() => {
+    if (cmpIsPlaying) {
+      setCmpPaused(true);
+    } else {
+      setCmpPaused(false);
+      setCmpPlay(true);
+      setCmpSettled(false);
+    }
+  }, [cmpIsPlaying]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.code !== 'Space' || e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && t.closest('button, a, select, input, textarea, summary, [role="dialog"]')) return;
+      e.preventDefault();
+      if (mode === 'explore') toggleExplorePlay();
+      else toggleCmpPlay();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mode, toggleExplorePlay, toggleCmpPlay]);
+
   const handleApply = () => {
     setPlayCycle(false);
+    setPaused(false);
+    setStepSettled(false);
     setStep((s) => (s >= spec.cycleSteps ? 1 : s + 1));
     setAnimEpoch((e) => e + 1);
   };
 
   const handleReset = () => {
     setPlayCycle(false);
+    setPaused(false);
+    setStepSettled(false);
     setStep(1);
     setAnimEpoch((e) => e + 1);
   };
 
+  const handleExploreSettled = useCallback(() => {
+    setStepSettled(true);
+  }, []);
+
   const handleAutoAdvance = useCallback(() => {
+    setStepSettled(false);
     setStep((s) => (s >= spec.cycleSteps ? 1 : s + 1));
     setAnimEpoch((e) => e + 1);
   }, [spec.cycleSteps]);
 
   const handleCmpApply = () => {
     setCmpPlay(false);
+    setCmpPaused(false);
+    setCmpSettled(false);
     setCmpStep((s) => (s >= cmpMax ? 1 : s + 1));
     setCmpEpoch((e) => e + 1);
   };
 
   const handleCmpReset = () => {
     setCmpPlay(false);
+    setCmpPaused(false);
+    setCmpSettled(false);
     setCmpStep(1);
     setCmpEpoch((e) => e + 1);
   };
 
+  const handleCmpSettled = useCallback(() => {
+    setCmpSettled(true);
+  }, []);
+
   const handleCmpAdvance = useCallback(() => {
+    setCmpSettled(false);
     setCmpStep((s) => (s >= cmpMax ? 1 : s + 1));
     setCmpEpoch((e) => e + 1);
   }, [cmpMax]);
@@ -174,7 +234,7 @@ export function ElementsPage({
             </button>
             <button
               className={mode === 'compare' ? 'on' : ''}
-              onClick={() => { setMode('compare'); setCmpStep(1); setCmpPlay(true); setCmpEpoch((e) => e + 1); }}
+              onClick={() => { setMode('compare'); setCmpStep(1); setCmpPlay(true); setCmpPaused(false); setCmpSettled(false); setCmpEpoch((e) => e + 1); }}
             >
               Compare pairs <span>3</span>
             </button>
@@ -196,7 +256,7 @@ export function ElementsPage({
                 <button
                   key={p.id}
                   className={pairId === p.id ? 'on' : ''}
-                  onClick={() => { setPairId(p.id); setCmpStep(1); setCmpPlay(true); setCmpEpoch((e) => e + 1); }}
+                  onClick={() => { setPairId(p.id); setCmpStep(1); setCmpPlay(true); setCmpPaused(false); setCmpSettled(false); setCmpEpoch((e) => e + 1); }}
                 >
                   {ob(p.label)}
                 </button>
@@ -212,7 +272,7 @@ export function ElementsPage({
           {/* Left: ITA periodic table of symmetry elements */}
           <div className="elx-table">
             <div className="elx-thead">
-              <span className="sx-k">Independently drawn schematic symbols (standard crystallographic notation)</span>
+              <span className="sx-k">Standard symbols</span>
               <span className="elx-tcount">{SYMMETRY_ELEMENTS.length} elements</span>
             </div>
             <div className="elx-groups">
@@ -255,7 +315,10 @@ export function ElementsPage({
           {/* Right: 3D isolated element showcase */}
           <section className="elx-view">
             <header className="sx-head">
-              <span className="sx-k">3D operation · step {step} of {spec.cycleSteps}</span>
+              <span className="sx-k">
+                3D operation · step {step} of {spec.cycleSteps}
+                {!isPlaying && <em className="sx-paused-tag"> · paused</em>}
+              </span>
               <b>{obs(spec.symbol)}</b>
               <button
                 className={`sx-q ${helpOpen ? 'on' : ''}`}
@@ -268,12 +331,18 @@ export function ElementsPage({
               </button>
             </header>
 
+            <div className="sx-cap elx-cap elx-cap-top" aria-live="polite">
+              <b>{ob(spec.name)}</b>
+              <span>{ob(stepNote(spec, step))}</span>
+            </div>
+
             {helpOpen && (
               <div className="sx-help" role="dialog" aria-label="How to read this 3D demo">
                 <button className="sx-x" onClick={() => setHelpOpen(false)} aria-label="Close">×</button>
                 <h4>How to read this 3D view</h4>
                 <p>One isolated symmetry element acting step by step on a chiral test molecule.</p>
                 <dl>
+                  <dt>Axes a, b, c</dt><dd>The 3D crystallographic triad in the lower-right corner rotates with the scene (c vertical; a, b at 120° for 3- and 6-fold axes, 90° otherwise).</dd>
                   <dt>Copy 0 (white)</dt><dd>The starting right-handed molecule (R). Its three coloured arms have different lengths so any mirror flip is immediately visible.</dd>
                   <dt>Mirrored hand (L)</dt><dd>After an odd number of improper steps (reflection, inversion, glide or rotoinversion), the molecule’s core turns blue-slate and its label switches from R to L. An even number brings it back to R.</dd>
                   <dt>Apply again</dt><dd>Applies the exact same operation one more time, leaving every earlier copy behind so you can watch the full orbit close (or climb +1 lattice repeat T).</dd>
@@ -288,14 +357,11 @@ export function ElementsPage({
                 spec={spec}
                 step={step}
                 playCycle={playCycle}
+                paused={paused}
                 animEpoch={animEpoch}
+                onStepSettled={handleExploreSettled}
                 onStepFinished={handleAutoAdvance}
               />
-            </div>
-
-            <div className="sx-cap elx-cap" aria-live="polite">
-              <b>{ob(spec.name)}</b>
-              <span>{ob(stepNote(spec, step))}</span>
             </div>
 
             <select className="element-picker" aria-label="Symmetry element" value={spec.id} onChange={event => pickElement(event.target.value)}>
@@ -306,14 +372,13 @@ export function ElementsPage({
                 {step >= spec.cycleSteps ? '↺ Start cycle again' : `Apply again (+1 → ${step + 1}/${spec.cycleSteps})`}
               </button>
               <button
-                className={`elx-btn ${playCycle ? 'on' : ''}`}
-                onClick={() => {
-                  const next = !playCycle;
-                  setPlayCycle(next);
-                  if (next) setAnimEpoch((e) => e + 1);
-                }}
+                type="button"
+                className={`elx-btn ${isPlaying ? 'on' : ''}`}
+                onClick={toggleExplorePlay}
+                aria-pressed={!isPlaying}
+                title={isPlaying ? 'Pause at current moment (Space)' : 'Resume operation (Space)'}
               >
-                {playCycle ? '❚❚ Pause' : '▶ Play cycle'}
+                {isPlaying ? '❚❚ Pause' : '▶ Play'}
               </button>
               <button className="elx-btn" onClick={handleReset}>Reset</button>
               <span className="elx-hand-pill">
@@ -334,26 +399,31 @@ export function ElementsPage({
               <section key={s.id} className="elx-cmp-card">
                 <header className="sx-head">
                   <ItaGlyph id={s.id} size={22} />
-                  <span className="sx-k">{s.hasTranslation ? 'Space group G only' : 'Point group P'}</span>
+                  <span className="sx-k">
+                    {s.hasTranslation ? 'Space group G only' : 'Point group P'}
+                    {idx === 0 && !cmpIsPlaying && <em className="sx-paused-tag"> · paused</em>}
+                  </span>
                   <b>{obs(s.symbol)}</b>
                 </header>
-                <div className="elx-stage">
-                  <SingleElement3D
-                    spec={s}
-                    step={st}
-                    playCycle={cmpPlay}
-                    animEpoch={cmpEpoch}
-                    compact
-                    onStepFinished={idx === 1 ? handleCmpAdvance : undefined}
-                  />
-                </div>
-                <div className="sx-cap elx-cap">
+                <div className="sx-cap elx-cap elx-cap-top">
                   <b>{ob(s.name)}</b>
                   <span>
                     {capped
                       ? `Already closed at step ${s.cycleSteps} — back at copy 0 while ${rightSpec.symbol} continues.`
                       : ob(stepNote(s, st))}
                   </span>
+                </div>
+                <div className="elx-stage">
+                  <SingleElement3D
+                    spec={s}
+                    step={st}
+                    playCycle={cmpPlay}
+                    paused={cmpPaused}
+                    animEpoch={cmpEpoch}
+                    compact
+                    onStepSettled={idx === 1 ? handleCmpSettled : undefined}
+                    onStepFinished={idx === 1 ? handleCmpAdvance : undefined}
+                  />
                 </div>
               </section>
             ))}
@@ -364,14 +434,13 @@ export function ElementsPage({
               {cmpStep >= cmpMax ? '↺ Start comparison again' : `Apply both (+1 → ${cmpStep + 1}/${cmpMax})`}
             </button>
             <button
-              className={`elx-btn ${cmpPlay ? 'on' : ''}`}
-              onClick={() => {
-                const next = !cmpPlay;
-                setCmpPlay(next);
-                if (next) setCmpEpoch((e) => e + 1);
-              }}
+              type="button"
+              className={`elx-btn ${cmpIsPlaying ? 'on' : ''}`}
+              onClick={toggleCmpPlay}
+              aria-pressed={!cmpIsPlaying}
+              title={cmpIsPlaying ? 'Pause at current moment (Space)' : 'Resume comparison (Space)'}
             >
-              {cmpPlay ? '❚❚ Pause' : '▶ Play cycle'}
+              {cmpIsPlaying ? '❚❚ Pause' : '▶ Play'}
             </button>
             <button className="elx-btn" onClick={handleCmpReset}>Reset</button>
             <span className="elx-hand-pill">

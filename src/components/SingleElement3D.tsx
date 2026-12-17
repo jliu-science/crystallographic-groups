@@ -166,23 +166,39 @@ export function SingleElement3D({
   spec,
   step,
   playCycle,
+  paused = false,
   animEpoch,
   compact = false,
+  onStepSettled,
   onStepFinished,
 }: {
   spec: ElementSpec;
   /** Number of operations applied so far (1 .. spec.cycleSteps). */
   step: number;
   playCycle: boolean;
+  /** Freeze the current step's 3D interpolation in place while allowing 3D camera orbit. */
+  paused?: boolean;
   animEpoch: number;
   compact?: boolean;
+  onStepSettled?: () => void;
   onStepFinished?: () => void;
 }) {
   const { mountRef, ctx } = useScene(compact ? 5.6 : 5.2);
+  const onSettledRef = useRef(onStepSettled);
+  onSettledRef.current = onStepSettled;
   const onDoneRef = useRef(onStepFinished);
   onDoneRef.current = onStepFinished;
   const playRef = useRef(playCycle);
   playRef.current = playCycle;
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
+  const gizmoRef = useRef<SVGSVGElement | null>(null);
+
+  useEffect(() => {
+    if (ctx && paused) {
+      ctx.controls.autoRotate = false;
+    }
+  }, [ctx, paused]);
 
   // Compute showcase geometry scale T and base chiral motif coordinates
   const reps = spec.screwRepeats ?? 1;
@@ -197,7 +213,9 @@ export function SingleElement3D({
     fromAtoms: THREE.Vector3[];
     eGhost?: ReturnType<typeof makeMotifMesh>;
     eTrailGeo?: THREE.BufferGeometry;
-    t0: number;
+    elapsedMs: number;
+    lastNow: number | null;
+    settledNotified: boolean;
     notified: boolean;
   } | null>(null);
 
@@ -322,7 +340,7 @@ export function SingleElement3D({
         }
       }
 
-      const topLbl = cssLbl(obHtml(spec.symbol), 'lbl sx-lbl', accent);
+      const topLbl = cssLbl(`${obHtml(spec.symbol)} <small class="elx-orient">∥ c</small>`, 'lbl sx-lbl', accent);
       topLbl.position.set(0, 0, halfH + 0.16);
       root.add(topLbl);
     } else if (spec.kind === 'inversion') {
@@ -383,19 +401,35 @@ export function SingleElement3D({
         ));
       }
 
-      // Glide vector arrow(s) right on the plane
+      // Glide vector arrow(s) right on the plane with explicit axis-fraction labels
       if (spec.kind === 'glide') {
         const gVec = new THREE.Vector3(spec.stepShift[0] * T, spec.stepShift[1] * T, spec.stepShift[2] * T);
         const startA = gVec.clone().multiplyScalar(-0.5);
         const endA = gVec.clone().multiplyScalar(0.5);
         root.add(makeArrow(startA, endA, COL.amber, 0.95));
+        const primaryTxt =
+          spec.id === 'a' ? '½a' :
+          spec.id === 'b' || spec.id === 'e' ? '½b' :
+          spec.id === 'c' ? '½c' :
+          spec.id === 'n' ? '½(a+c)' :
+          spec.id === 'd' ? '¼(a+c)' : '';
+        if (primaryTxt) {
+          const gLbl = cssLbl(primaryTxt, 'lbl elx-vec', COL.amber);
+          gLbl.position.copy(endA).addScaledVector(gVec.clone().normalize(), 0.16);
+          root.add(gLbl);
+        }
         if (spec.altShift) {
           const g2 = new THREE.Vector3(spec.altShift[0] * T, spec.altShift[1] * T, spec.altShift[2] * T);
-          root.add(makeArrow(g2.clone().multiplyScalar(-0.5), g2.clone().multiplyScalar(0.5), COL.G, 0.8));
+          const endB = g2.clone().multiplyScalar(0.5);
+          root.add(makeArrow(g2.clone().multiplyScalar(-0.5), endB, COL.G, 0.85));
+          const g2Lbl = cssLbl('½c', 'lbl elx-vec', COL.G);
+          g2Lbl.position.copy(endB).addScaledVector(g2.clone().normalize(), 0.16);
+          root.add(g2Lbl);
         }
       }
 
-      const lbl = cssLbl(obHtml(spec.symbol), 'lbl sx-lbl', accent);
+      const perpAxis = Math.abs(nrm.x) > 0.5 ? 'a' : 'b';
+      const lbl = cssLbl(`${obHtml(spec.symbol)} <small class="elx-orient">⊥ ${perpAxis}</small>`, 'lbl sx-lbl', accent);
       lbl.position.copy(corners[2]).addScaledVector(u2, 0.14);
       root.add(lbl);
     }
@@ -479,7 +513,9 @@ export function SingleElement3D({
       fromAtoms: fromCopy.atoms,
       eGhost,
       eTrailGeo,
-      t0: performance.now(),
+      elapsedMs: 0,
+      lastNow: null,
+      settledNotified: false,
       notified: false,
     };
 
@@ -517,10 +553,69 @@ export function SingleElement3D({
     const MOVE = 1650;
     const HOLD1 = 1050;
     const NTR = 60;
+    const isHex = Math.abs(spec.stepDeg) === 120 || Math.abs(spec.stepDeg) === 60;
+    const gizmoAxes = [
+      { name: 'a', dir: new THREE.Vector3(1, 0, 0), col: '#f28b73' },
+      {
+        name: 'b',
+        dir: isHex ? new THREE.Vector3(-0.5, Math.sqrt(3) / 2, 0) : new THREE.Vector3(0, 1, 0),
+        col: '#5fd3b3',
+      },
+      { name: 'c', dir: new THREE.Vector3(0, 0, 1), col: '#7db8ff' },
+    ];
+    const invQ = new THREE.Quaternion();
+    const tmpV = new THREE.Vector3();
+
     const f = (now: number) => {
+      // Update bottom-right crystallographic axis HUD gizmo to match live 3D camera angle
+      const svg = gizmoRef.current;
+      if (svg) {
+        invQ.copy(ctx.camera.quaternion).invert();
+        const cx = 44, cy = 46, R = 23;
+        const proj = gizmoAxes
+          .map((ax) => {
+            tmpV.copy(ax.dir).applyQuaternion(invQ);
+            return { ...ax, vx: tmpV.x, vy: tmpV.y, vz: tmpV.z };
+          })
+          .sort((u, v) => u.vz - v.vz);
+
+        let markup = '';
+        for (const p of proj) {
+          const ex = cx + p.vx * R;
+          const ey = cy - p.vy * R;
+          const len2d = Math.hypot(p.vx * R, p.vy * R);
+          const op = p.vz < -0.4 ? 0.62 : 0.96;
+          if (len2d > 3) {
+            const ux = (p.vx * R) / len2d;
+            const uy = (-p.vy * R) / len2d;
+            const px = -uy, py = ux;
+            const hl = 6.2, hw = 2.9;
+            const sx = ex - ux * (hl * 0.75);
+            const sy = ey - uy * (hl * 0.75);
+            const b1x = ex - ux * hl + px * hw, b1y = ey - uy * hl + py * hw;
+            const b2x = ex - ux * hl - px * hw, b2y = ey - uy * hl - py * hw;
+            markup += `<line x1="${cx}" y1="${cy}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="${p.col}" stroke-width="1.75" stroke-linecap="round" opacity="${op}"/>`;
+            markup += `<polygon points="${ex.toFixed(1)},${ey.toFixed(1)} ${b1x.toFixed(1)},${b1y.toFixed(1)} ${b2x.toFixed(1)},${b2y.toFixed(1)}" fill="${p.col}" opacity="${op}"/>`;
+          }
+          const lx = cx + p.vx * (R + 10.5);
+          const ly = cy - p.vy * (R + 10.5);
+          markup += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="${p.col}" opacity="${op}" text-anchor="middle" dominant-baseline="central" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="13.5">${p.name}</text>`;
+        }
+        markup += `<circle cx="${cx}" cy="${cy}" r="2.2" fill="#d6dae2"/>`;
+        svg.innerHTML = markup;
+      }
+
       const a = animRef.current;
       if (!a) return;
-      const dt = now - a.t0;
+      if (!pausedRef.current) {
+        if (a.lastNow !== null) {
+          a.elapsedMs += Math.max(0, now - a.lastNow);
+        }
+        a.lastNow = now;
+      } else {
+        a.lastNow = null;
+      }
+      const dt = a.elapsedMs;
       const s = THREE.MathUtils.clamp((dt - HOLD0) / MOVE, 0, 1);
       const pts = a.fromAtoms.map((p) => stepPoint(spec, p, s, T));
       a.moving.setPositions(pts);
@@ -528,6 +623,10 @@ export function SingleElement3D({
       if (a.eGhost && a.eTrailGeo && spec.altShift) {
         a.eGhost.setPositions(a.fromAtoms.map((p) => stepPoint(spec, p, s, T, spec.altShift)));
         a.eTrailGeo.setDrawRange(0, Math.round(s * NTR) + 1);
+      }
+      if (dt >= HOLD0 + MOVE && !a.settledNotified) {
+        a.settledNotified = true;
+        if (onSettledRef.current) onSettledRef.current();
       }
       if (dt > HOLD0 + MOVE + HOLD1) {
         if (playRef.current && onDoneRef.current && !a.notified) {
@@ -540,5 +639,15 @@ export function SingleElement3D({
     return () => { ctx.onFrame.delete(f); };
   }, [ctx, spec, T]);
 
-  return <div className="elx-canvas" ref={mountRef} />;
+  return (
+    <>
+      <div className="elx-canvas" ref={mountRef} />
+      <svg
+        ref={gizmoRef}
+        className={`elx-gizmo ${compact ? 'compact' : ''}`}
+        viewBox="0 0 88 88"
+        aria-hidden="true"
+      />
+    </>
+  );
 }

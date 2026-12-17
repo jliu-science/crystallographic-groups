@@ -455,7 +455,7 @@ html.look:not(#z):not(#m):not(#t)[data-palette]:not([data-palette="mineral-jade"
   --surface: var(--st-vp-solid); --surface-2: var(--st-vp-solid);
   --line: var(--st-vp-line); --line-strong: var(--st-vp-line);
 }
-html.look:not(#z):not(#m):not(#t)[data-palette]:not([data-palette="mineral-jade"]) :is(.sx, .elx-view, .elx-cmp-card + .elx-cmp-card, .elx-cmp-bar, .sx-cap, .elx-key, .elx-tile, .sx-chip, .sx-tour, .elx-btn) {
+html.look:not(#z):not(#m):not(#t)[data-palette]:not([data-palette="mineral-jade"]) :is(.sx, .elx-view, .elx-cmp-card + .elx-cmp-card, .elx-cmp-bar, .elx-bar, .sx-cap, .elx-key, .elx-tile, .sx-chip, .sx-tour, .elx-btn) {
   border-color: var(--st-vp-line) !important;
 }
 html.look.look.look.look.look[data-palette]:not([data-palette="mineral-jade"]) :is(.sx-help, .sx-pop, .bh #det) {

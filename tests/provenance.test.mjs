@@ -156,7 +156,7 @@ test('IUCr Online Dictionary quotations carry entry links, CC BY 4.0 link, and m
 
   // Graphics separated from ITA table claims
   assert.equal(elPage.includes('Symbols after ITA Vol. A'), false);
-  assert.ok(elPage.includes('Independently drawn schematic symbols'));
+  assert.ok(elPage.includes('>Standard symbols<'));
 });
 
 test('User-facing theme switcher copy uses British English', () => {
