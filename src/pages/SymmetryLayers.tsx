@@ -218,14 +218,14 @@ export function SymmetryLayers({ sg, setSg, wyckoff, elems, radiation }: {
     const cur = !done && step > 0 ? eq[step] : null;
     const curIn = cur && cur.h[L.ax] === nn;
     const p0 = g.to2(sel); const selIn = sel[L.ax] === nn;
-    const fs = big ? 0.048 : 0.075;
+    const fs = big ? 0.056 : 0.082;
     return (
       <svg key={li} className={`ly-photo ${big ? 'big' : 'thumb'}`} viewBox="-1.05 -1.05 2.1 2.1" onPointerDown={onPtr} onPointerMove={onPtr}
         onClick={big ? undefined : () => setMain(li)} role={big ? 'img' : 'button'} aria-label={`Layer ${layerName(li, nn)}`}>
         <defs>
           <radialGradient id={`spot${li}`}><stop offset="0" stopColor="#ffffff" /><stop offset="0.55" stopColor="#dfe6ef" stopOpacity="0.9" /><stop offset="1" stopColor="#9fb0c4" stopOpacity="0" /></radialGradient>
         </defs>
-        <circle r="1.02" fill={'#080e15'} stroke={'#2b313a'} strokeWidth="0.006" />
+        <circle className="ly-disc" r="1.02" fill="var(--st-vp-solid, #080e15)" stroke="var(--st-vp-line, #2b313a)" strokeWidth="0.006" />
         {mirrors.map((a, i) => <line key={i} x1={-1.02 * Math.cos(a)} y1={-1.02 * Math.sin(a)} x2={1.02 * Math.cos(a)} y2={1.02 * Math.sin(a)} stroke={gColor} strokeOpacity="0.75" strokeWidth={big ? 0.007 : 0.012} />)}
         {g.nodes.map((nd) => {
           const I = Ifn(nd.h);
@@ -235,12 +235,15 @@ export function SymmetryLayers({ sg, setSg, wyckoff, elems, radiation }: {
         })}
         {/* origin and the two axes */}
         <circle r={0.012} fill={'#6b7480'} />
-        {[g.d1, g.d2].map((d, i) => (
-          <g key={i} stroke={'#6b7480'} strokeWidth={0.005}>
-            <line x1={0} y1={0} x2={d[0] * 0.16} y2={d[1] * 0.16} />
-            {big && <text x={d[0] * 0.21} y={d[1] * 0.21 + 0.014} fill={'#8b94a3'} stroke="none" fontSize={0.04} textAnchor="middle">{IDX[i ? L.v : L.u]}</text>}
-          </g>
-        ))}
+        {[g.d1, g.d2].map((d, i) => {
+          const nrm: V2 = [-d[1], d[0]];
+          return (
+            <g key={i} stroke={'#6b7480'} strokeWidth={0.005}>
+              <line x1={0} y1={0} x2={d[0] * 0.14} y2={d[1] * 0.14} />
+              {big && <text x={d[0] * 0.175 + nrm[0] * 0.032} y={d[1] * 0.175 + nrm[1] * 0.032 + 0.016} fill={'#b8c2d0'} stroke="var(--st-vp-solid, #080e15)" strokeWidth={0.012} paintOrder="stroke" fontSize={0.052} fontWeight={600} textAnchor="middle">{IDX[i ? L.v : L.u]}</text>}
+            </g>
+          );
+        })}
         {rot > 1 && <g opacity={0.95}>{glyph(rot, big ? 0.03 : 0.05, gColor)}</g>}
         {[...rings.values()].map((r, i) => {
           const isSel = r.ks[0] === 0;
@@ -250,7 +253,7 @@ export function SymmetryLayers({ sg, setSg, wyckoff, elems, radiation }: {
             <g key={i}>
               {isSel && <circle cx={r.p[0]} cy={r.p[1]} r={rr} fill="none" stroke={'#07060d'} strokeWidth={big ? 0.02 : 0.03} />}
               <circle cx={r.p[0]} cy={r.p[1]} r={rr} fill="none" stroke={c} strokeWidth={big ? 0.008 : 0.014} strokeDasharray={!isSel && r.improper ? `${rr * 0.5} ${rr * 0.32}` : undefined} />
-              {big && <text x={r.p[0]} y={r.p[1] - rr - 0.014} textAnchor="middle" fill={c} fontSize={fs} fontWeight={600} paintOrder="stroke" stroke="#080e15" strokeWidth={0.012}>{hklSvg(r.h)}</text>}
+              {big && <text x={r.p[0]} y={r.p[1] - rr - 0.014} textAnchor="middle" fill={c} fontSize={fs} fontWeight={600} paintOrder="stroke" stroke="var(--st-vp-solid, #080e15)" strokeWidth={0.014}>{hklSvg(r.h)}</text>}
             </g>
           );
         })}
@@ -262,13 +265,13 @@ export function SymmetryLayers({ sg, setSg, wyckoff, elems, radiation }: {
           return (
             <g>
               <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={cur.bad && check ? COL.bad : gColor} strokeWidth={0.008} />
-              <text x={(a[0] + b[0]) / 2 + (dy / l) * 0.05} y={(a[1] + b[1]) / 2 - (dx / l) * 0.05 + 0.014} textAnchor="middle" fill={gColor} fontSize={0.045} fontWeight={600} paintOrder="stroke" stroke="#080e15" strokeWidth={0.014}>{opsym}</text>
+              <text x={(a[0] + b[0]) / 2 + (dy / l) * 0.055} y={(a[1] + b[1]) / 2 - (dx / l) * 0.055 + 0.016} textAnchor="middle" fill={gColor} fontSize={0.054} fontWeight={600} paintOrder="stroke" stroke="var(--st-vp-solid, #080e15)" strokeWidth={0.016}>{opsym}</text>
               <polygon points={`${b[0]},${b[1]} ${b[0] - hl * Math.cos(ang - 0.4)},${b[1] - hl * Math.sin(ang - 0.4)} ${b[0] - hl * Math.cos(ang + 0.4)},${b[1] - hl * Math.sin(ang + 0.4)}`} fill={cur.bad && check ? COL.bad : gColor} />
             </g>
           );
         })()}
-        {big && <Magnet pts={g.nodes.map((nd) => ({ x: nd.p[0], y: nd.p[1], label: hklSvg(nd.h) }))} r={rmax * 1.55 + 0.012} fs={0.045} sw={0.006} color={'#ffffff'} ripple={selIn ? { x: p0[0], y: p0[1] } : null} />}
-        {!big && <text x={-1.0} y={-0.86} fill={'#eef0f3'} fontSize={0.15} fontWeight={600}>{layerName(li, nn)}</text>}
+        {big && <Magnet pts={g.nodes.map((nd) => ({ x: nd.p[0], y: nd.p[1], label: hklSvg(nd.h) }))} r={rmax * 1.55 + 0.012} fs={0.054} sw={0.006} color={'#ffffff'} ripple={selIn ? { x: p0[0], y: p0[1] } : null} />}
+        {!big && <text x={-1.0} y={-0.84} fill={'#eef0f3'} fontSize={0.165} fontWeight={600}>{layerName(li, nn)}</text>}
       </svg>
     );
   };

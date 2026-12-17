@@ -227,7 +227,7 @@ function Sunburst({ cur, show, lit, filtered, onHover, onPick }: {
       <g transform={'rotate('+rotation+' '+c+' '+c+')'}>
       {sys.map((a, i) => (
         <g key={a.key} onMouseEnter={() => onHover(a.sgs[0])} onClick={() => onPick(a.sgs[0])}>
-          <path d={seg(c, c, ring.sys[0] * R, ring.sys[1] * R, a.a0, a.a1, 0.002)} fill={a.key === showSys ? '#3a4250' : i % 2 ? '#232830' : '#2a3039'} />
+          <path d={seg(c, c, ring.sys[0] * R, ring.sys[1] * R, a.a0, a.a1, 0.002)} fill={a.key === showSys ? 'var(--st-vp-line, #3a4250)' : 'var(--st-vp-solid, #232830)'} fillOpacity={a.key === showSys ? 0.95 : i % 2 ? 0.72 : 0.92} />
           {txt(a, ring.sys[0], ring.sys[1], 30, '#e6e9ed')}
         </g>
       ))}
@@ -254,7 +254,7 @@ function Sunburst({ cur, show, lit, filtered, onHover, onPick }: {
         );
       })}
       </g>
-      <circle cx={c} cy={c} r={ring.sys[0] * R - 6} fill="#101923" stroke={pc('#2a2f37')} />
+      <circle cx={c} cy={c} r={ring.sys[0] * R - 6} fill="var(--st-vp-solid, #101923)" stroke="var(--st-vp-line, #2a2f37)" />
       <foreignObject x={c - 92} y={c - 92} width={184} height={184}>
         <div className="ax-core"><span className="n">No. {show.number}</span><b>{obs(show.hmPretty)}</b><small>of 230</small></div>
       </foreignObject>

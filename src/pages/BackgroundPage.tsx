@@ -106,8 +106,8 @@ export function BackgroundPage({ sg, setSg, loadExample }: { sg: SpaceGroupEntry
                 ))}
                 {on && <path d={arc(g.r[0] * R - 3, g.r[1] * R + 3, a0, a0 + span)} fill="none" stroke={col[g.k]} strokeWidth={2} />}
                 <g transform={`translate(${C} ${(C - rm).toFixed(1)})`} pointerEvents="none">
-                  <text x={-10} y={-8} textAnchor="end" dominantBaseline="central" fontSize={27} fontWeight={700} fill={col[g.k]}>{g.k}</text>
-                  <text x={0} y={22} textAnchor="middle" dominantBaseline="central" fontSize={15} fill={pc('#a7afba')}>order {g.n}</text>
+                  <text x={-10} y={-8} textAnchor="end" dominantBaseline="central" fontSize={28} fontWeight={700} fill={col[g.k]}>{g.k}</text>
+                  <text x={0} y={23} textAnchor="middle" dominantBaseline="central" fontSize={18} fill={pc('#c2cad5')}>order {g.n}</text>
                   <g transform={`translate(${(6 + 0.3 * 26 * [...g.sym.replace(/[̄̅]/g, '')].length).toFixed(1)} 0)`}><g transform="translate(0 -8)"><BarText t={g.sym} size={26} fill={pc("#eef0f3")} /></g></g>
                 </g>
               </g>
@@ -115,7 +115,7 @@ export function BackgroundPage({ sg, setSg, loadExample }: { sg: SpaceGroupEntry
           })}
           {/* core: the crystal and its space group */}
           <g {...ev('G')}>
-            <circle cx={C} cy={C} r={RING.core * R} fill="#14171c" stroke={sel === 'G' ? col.G : pc('#2a2f37')} strokeWidth={sel === 'G' ? 3 : 1.5} />
+            <circle cx={C} cy={C} r={RING.core * R} fill="var(--st-vp-solid, #14171c)" stroke={sel === 'G' ? col.G : 'var(--st-vp-line, #2a2f37)'} strokeWidth={sel === 'G' ? 3 : 1.5} />
             <foreignObject x={C - 120} y={C - 110} width={240} height={220} pointerEvents="none">
               <div className="ax-core bgx-core"><span className="n">G · No. {sg.number}</span><b>{obs(sg.hmPretty)}</b><small>{m.ops.length} ops / cell</small></div>
             </foreignObject>

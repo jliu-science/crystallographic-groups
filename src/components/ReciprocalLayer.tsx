@@ -180,7 +180,7 @@ export function ReciprocalLayer({ m, atoms, slice, onSlice, anomalous, onAnomalo
             );
           })}
           <Magnet pts={spots.map((s) => ({ x: s.x * sc, y: -s.y * sc, label: s.hkl.map((v, i) => <tspan key={i} dx={i ? '0.3em' : undefined} style={v < 0 ? { textDecoration: 'overline' } : undefined}>{Math.abs(v)}</tspan>) }))}
-            r={12} fs={12} sw={1.2} color="#ffffff" ripple={pickSpot ? { x: pickSpot.x * sc, y: -pickSpot.y * sc } : null} />
+            r={13} fs={14} sw={1.4} color="#ffffff" ripple={pickSpot ? { x: pickSpot.x * sc, y: -pickSpot.y * sc } : null} />
           <g stroke="var(--ink)" strokeWidth={1.8} fill="var(--ink)" pointerEvents="none">
             {[0, frame.vAngle].map((a, i) => {
               const L = 0.3 * RAD, c = Math.cos(a), s = -Math.sin(a);
@@ -189,7 +189,7 @@ export function ReciprocalLayer({ m, atoms, slice, onSlice, anomalous, onAnomalo
                 <g key={i}>
                   <line x1={0} y1={0} x2={tx} y2={ty} />
                   <path d={`M${tx},${ty} L${tx - 7 * c + 3.5 * s},${ty - 7 * s - 3.5 * c} L${tx - 7 * c - 3.5 * s},${ty - 7 * s + 3.5 * c} Z`} stroke="none" />
-                  <text x={tx + 13 * c} y={ty + 13 * s + 5} fontSize={15} fontWeight={600} textAnchor="middle" stroke="var(--surface-2)" strokeWidth={4} paintOrder="stroke" className="mono">{i ? an2 : an1}</text>
+                  <text x={tx + 14 * c} y={ty + 14 * s + 5} fontSize={16.5} fontWeight={700} textAnchor="middle" stroke="var(--surface-2)" strokeWidth={4} paintOrder="stroke" className="mono">{i ? an2 : an1}</text>
                 </g>
               );
             })}

@@ -433,7 +433,8 @@ export function StrategySim({ sg, setSg, dark = false }: { sg: SpaceGroupEntry; 
       const dc = cv?.getContext('2d');
       if (cv && dc) {
         const Wc = cv.width, Hc = cv.height, kq = Wc / 460;
-        dc.fillStyle = '#18293b'; dc.fillRect(0, 0, Wc, Hc);
+        const detFill = getComputedStyle(document.documentElement).getPropertyValue('--st-vp-solid').trim() || '#18293b';
+        dc.fillStyle = detFill; dc.fillRect(0, 0, Wc, Hc);
         const X = (u: number) => Wc / 2 + u * (Wc / 2 - 6), Y = (v: number) => Hc / 2 - v * (Hc / 2 - 6);
         if (det) {
           // resolution rings: cones of constant 2θ (constant d) around the beam, projected like the spots and labelled in Å;
@@ -441,7 +442,7 @@ export function StrategySim({ sg, setSg, dark = false }: { sg: SpaceGroupEntry; 
           const ringDs = [5, 3, 2, 1.5, 1.2, 1, 0.9, 0.8, 0.7, 0.6].filter((d) => d > st.dmin + 0.04 && st.lambda / (2 * d) < 1);
           const rings: [number, boolean][] = [...ringDs.map((d) => [d, false] as [number, boolean])];
           if (st.lambda / (2 * st.dmin) < 1) rings.unshift([st.dmin, true]); // first, so its label wins any overlap
-          dc.font = `${13.5 * kq}px DengXian, "Microsoft YaHei", system-ui, sans-serif`; dc.textAlign = 'center'; dc.textBaseline = 'bottom';
+          dc.font = `600 ${16 * kq}px Inter, system-ui, sans-serif`; dc.textAlign = 'center'; dc.textBaseline = 'bottom';
           const placed: [number, number, number][] = [];
           for (const [d, isMin] of rings) {
             const tt = 2 * Math.asin(st.lambda / (2 * d));
@@ -469,8 +470,8 @@ export function StrategySim({ sg, setSg, dark = false }: { sg: SpaceGroupEntry; 
               // skip a ring label that would overlap one already drawn (d_min is drawn first, so it always keeps its label)
               if (!isMin && placed.some(([px, py, pw]) => Math.abs(px - lx) < (pw + tw) / 2 + 4 * kq && Math.abs(py - ly) < 18 * kq)) continue;
               placed.push([lx, ly, tw]);
-              dc.fillStyle = 'rgba(18,19,22,.85)'; dc.fillRect(lx - tw / 2, ly - 19 * kq, tw, 17 * kq);
-              dc.fillStyle = isMin ? 'rgba(240,196,110,1)' : 'rgba(255,255,255,.7)';
+              dc.fillStyle = 'rgba(14,18,24,.88)'; dc.fillRect(lx - tw / 2, ly - 22 * kq, tw, 20 * kq);
+              dc.fillStyle = isMin ? 'rgba(255,212,126,1)' : 'rgba(245,247,250,.88)';
               dc.fillText(txt, lx, ly - 3 * kq);
             }
           }

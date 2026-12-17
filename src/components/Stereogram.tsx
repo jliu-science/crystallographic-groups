@@ -53,8 +53,8 @@ export function Stereogram({ matrices, basis, color, title, symbol, caption, see
         <circle r={R} fill="var(--surface)" stroke="var(--line-strong)" />
         <line x1={0} y1={0} x2={ax} y2={ay} stroke="var(--line)" />
         <line x1={0} y1={0} x2={bx} y2={by} stroke="var(--line)" />
-        <text x={ax * 1.09} y={ay * 1.09 + 4} fontSize={10} textAnchor="middle" fill="var(--muted)">a</text>
-        <text x={bx * 1.09} y={by * 1.09 + 4} fontSize={10} textAnchor="middle" fill="var(--muted)">b</text>
+        <text x={ax * 1.09} y={ay * 1.09 + 4.5} fontSize={12.5} fontWeight={600} textAnchor="middle" fill="var(--ink-2)">a</text>
+        <text x={bx * 1.09} y={by * 1.09 + 4.5} fontSize={12.5} fontWeight={600} textAnchor="middle" fill="var(--ink-2)">b</text>
         <circle r={2} fill="var(--muted)" />
         {[...pts.values()].map((p, i) =>
           p.up ? (

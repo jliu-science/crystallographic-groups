@@ -80,7 +80,7 @@ export function RealSpace({ m, atoms, motif, onMotif, wyckoff, onWyckoff, hoverO
   const cys = corners.map((c) => c.y);
   const minX = Math.min(...cxs), maxX = Math.max(...cxs);
   const minY = Math.min(...cys), maxY = Math.max(...cys);
-  const span = Math.max(maxX - minX, maxY - minY) * 1.5;
+  const span = Math.max(maxX - minX, maxY - minY) * 1.62;
   const scale = SIZE / span;
   const ox = (minX + maxX) / 2;
   const oy = (minY + maxY) / 2;
@@ -202,11 +202,21 @@ export function RealSpace({ m, atoms, motif, onMotif, wyckoff, onWyckoff, hoverO
                       <circle key={p.a.id} cx={p.x} cy={p.y} r={radius[p.a.species]} fill={motif === 'single' ? (improper ? 'var(--pt)' : 'var(--laue)') : fill[p.a.species]}
                         stroke="var(--surface)" strokeWidth={1} />
                     ))}
-                    {isHome && motif !== 'bare' && m.ops.length <= 24 && pts[0] && (
-                      <text x={pts[0].x + 9} y={pts[0].y - 7} fontSize={9.5} fill="var(--muted)" className="mono">
-                        {formatHeight(pts[0].a.frac[fr.vi])}
-                      </text>
-                    )}
+                    {isHome && motif !== 'bare' && m.ops.length <= 24 && pts[0] && (() => {
+                      const cx = pts.reduce((acc, q) => acc + q.x, 0) / pts.length;
+                      const cy = pts.reduce((acc, q) => acc + q.y, 0) / pts.length;
+                      let ux = pts[0].x - cx, uy = pts[0].y - cy;
+                      const ul = Math.hypot(ux, uy);
+                      if (ul > 1e-3) { ux /= ul; uy /= ul; } else { ux = pts[0].x >= 0 ? 0.75 : -0.75; uy = -0.66; }
+                      const lx = pts[0].x + ux * 15;
+                      const ly = pts[0].y + uy * 15 + 4;
+                      const anchor = ux > 0.25 ? 'start' : ux < -0.25 ? 'end' : 'middle';
+                      return (
+                        <text x={lx} y={ly} textAnchor={anchor} fontSize={12} fontWeight={600} fill="var(--ink-2)" stroke="var(--surface-2)" strokeWidth={3.2} paintOrder="stroke" className="mono">
+                          {formatHeight(pts[0].a.frac[fr.vi])}
+                        </text>
+                      );
+                    })()}
                   </g>
                 );
               });
@@ -217,14 +227,17 @@ export function RealSpace({ m, atoms, motif, onMotif, wyckoff, onWyckoff, hoverO
             const o = P(fr.proj([0, 0, 0]));
             const tip = (axis: number) => {
               const f: Vec3 = [0, 0, 0];
-              f[axis] = 1.22;
+              f[axis] = 1.15;
               return P(fr.proj(f));
             };
             const tp = tip(fr.pi);
             const tq = tip(fr.qi);
             const lab = (t: { x: number; y: number }) => {
               const dx = t.x - o.x, dy = t.y - o.y, L = Math.hypot(dx, dy) || 1;
-              return { x: t.x + (dx / L) * 13, y: t.y + (dy / L) * 13 + 5 };
+              return {
+                x: Math.max(-halfW + 18, Math.min(halfW - 18, t.x + (dx / L) * 14)),
+                y: Math.max(-halfW + 22, Math.min(halfW - 18, t.y + (dy / L) * 14 + 5)),
+              };
             };
             const lp = lab(tp), lq = lab(tq);
             return (
@@ -239,7 +252,7 @@ export function RealSpace({ m, atoms, motif, onMotif, wyckoff, onWyckoff, hoverO
               </g>
             );
           })()}
-          <text x={-halfW + 16} y={halfW - 16} fontSize={11} fill="var(--muted)">
+          <text x={-halfW + 16} y={halfW - 14} fontSize={13} fontWeight={500} fill="var(--ink-2)">
             {fr.v} toward you · numbers = height
           </text>
         </svg>

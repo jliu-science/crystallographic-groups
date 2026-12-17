@@ -1,7 +1,10 @@
 /**
- * International Tables for Crystallography (Vol. A, Table 1.4.2.1) graphical symbols
- * for all 26 nontrivial 3D crystallographic symmetry elements, plus a tiling diagram
- * illustrating the crystallographic restriction theorem (why 5-fold axes cannot tile a lattice).
+ * Independently drawn procedural SVG symbols for the 26 nontrivial 3D
+ * crystallographic symmetry elements, following standard crystallographic
+ * notation (as codified in International Tables for Crystallography, Vol. A,
+ * Table 1.4.2.1), plus an original tiling diagram illustrating the
+ * crystallographic restriction theorem. No third-party figures or tables are
+ * reproduced.
  */
 import React from 'react';
 
@@ -231,32 +234,32 @@ export function RestrictionDiagram() {
     ptsStr(polyPts(5, r, rotDeg, cx, cy));
   const sq = (x: number, y: number, s: number) => `${x},${y} ${x + s},${y} ${x + s},${y + s} ${x},${y + s}`;
   return (
-    <svg viewBox="0 0 340 104" className="elx-restr-svg" aria-label="Squares tile the plane; regular pentagons leave a 36 degree gap">
+    <svg viewBox="0 0 340 108" className="elx-restr-svg" aria-label="Squares tile the plane; regular pentagons leave a 36 degree gap">
       {/* Left: 4-fold squares tile cleanly */}
       <g>
-        <text x="84" y="13" textAnchor="middle" fontSize="11" fontWeight="600" fill="#1f5e56">4-fold · tiles cleanly</text>
-        <g transform="translate(56, 22)" fill="rgba(31,94,86,.12)" stroke="#1f5e56" strokeWidth="1.2">
+        <text x="84" y="14" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--laue, #1f5e56)">4-fold · tiles cleanly</text>
+        <g transform="translate(56, 23)" fill="rgba(31,94,86,.14)" stroke="var(--laue, #1f5e56)" strokeWidth="1.3">
           <polygon points={sq(0, 0, 28)} />
           <polygon points={sq(28, 0, 28)} />
           <polygon points={sq(0, 28, 28)} />
           <polygon points={sq(28, 28, 28)} />
         </g>
-        <circle cx="84" cy="50" r="2.6" fill="#1f5e56" />
-        <text x="84" y="95" textAnchor="middle" fontSize="10" fill="#76787e">4 × 90° = 360°</text>
+        <circle cx="84" cy="51" r="2.6" fill="var(--laue, #1f5e56)" />
+        <text x="84" y="99" textAnchor="middle" fontSize="11.5" fill="var(--ink-2, #76787e)">4 × 90° = 360°</text>
       </g>
-      <line x1="170" y1="14" x2="170" y2="92" stroke="#e2e1dc" strokeWidth="1" />
+      <line x1="170" y1="14" x2="170" y2="96" stroke="var(--line, #e2e1dc)" strokeWidth="1" />
       {/* Right: 5-fold pentagons leave a 36° wedge */}
       <g>
-        <text x="256" y="13" textAnchor="middle" fontSize="11" fontWeight="600" fill="#9e3e2a">5-fold · 36° gap</text>
-        <g fill="rgba(158,62,42,.12)" stroke="#9e3e2a" strokeWidth="1.2">
-          <polygon points={pent(256, 72, 18, -90)} />
-          <polygon points={pent(238.9, 48.5, 18, 18)} />
-          <polygon points={pent(273.1, 48.5, 18, -198)} />
+        <text x="256" y="14" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--sg, #9e3e2a)">5-fold · 36° gap</text>
+        <g fill="rgba(158,62,42,.14)" stroke="var(--sg, #9e3e2a)" strokeWidth="1.3">
+          <polygon points={pent(256, 73, 18, -90)} />
+          <polygon points={pent(238.9, 49.5, 18, 18)} />
+          <polygon points={pent(273.1, 49.5, 18, -198)} />
         </g>
-        <path d="M256,54 L249.5,33.8 A21,21 0 0 1 262.5,33.8 Z" fill="rgba(158,62,42,.3)" stroke="#9e3e2a" strokeWidth="1" strokeDasharray="2 2" />
-        <text x="256" y="30" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#9e3e2a">36°</text>
-        <circle cx="256" cy="54" r="2.5" fill="#9e3e2a" />
-        <text x="256" y="95" textAnchor="middle" fontSize="10" fill="#76787e">3 × 108° = 324° ≠ 360°</text>
+        <path d="M256,55 L249.5,34.8 A21,21 0 0 1 262.5,34.8 Z" fill="rgba(158,62,42,.3)" stroke="var(--sg, #9e3e2a)" strokeWidth="1" strokeDasharray="2 2" />
+        <text x="256" y="31" textAnchor="middle" fontSize="11" fontWeight="600" fill="var(--sg, #9e3e2a)">36°</text>
+        <circle cx="256" cy="55" r="2.5" fill="var(--sg, #9e3e2a)" />
+        <text x="256" y="99" textAnchor="middle" fontSize="11.5" fill="var(--ink-2, #76787e)">3 × 108° = 324° ≠ 360°</text>
       </g>
     </svg>
   );

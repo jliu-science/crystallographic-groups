@@ -13,6 +13,7 @@ import { RealSpace } from './components/RealSpace.tsx';
 import { LabPage } from './pages/LabPage.tsx';
 import { AtlasPage } from './pages/AtlasPage.tsx';
 import { ElementsPage } from './pages/ElementsPage.tsx';
+import { mountSuiteTheme } from './lib/suiteTheme.ts';
 
 type Route = 'home' | 'elements' | 'idea' | 'symmetry' | 'lab' | 'lab4' | 'atlas3' | 'strategy' | 'atlas' | 'symmetry5';
 const ROUTES: Route[] = ['home', 'elements', 'idea', 'symmetry', 'lab', 'lab4', 'atlas3', 'strategy', 'atlas', 'symmetry5'];
@@ -31,7 +32,9 @@ export default function App() {
   const first = EXAMPLES[0];
   const [route, setRoute] = useState<Route>(() => parseHash().route);
   const [elParam, setElParam] = useState<string | undefined>(() => parseHash().el);
-  const [sg, setSgState] = useState<SpaceGroupEntry>(() => SPACE_GROUP_BY_NUMBER.get(parseHash().sg ?? first.sg)!);
+  const initialGroup = route === 'atlas' || route === 'atlas3' ? 53 : first.sg;
+  const chosen = React.useRef(parseHash().sg !== undefined || initialGroup === 53);
+  const [sg, setSgState] = useState<SpaceGroupEntry>(() => SPACE_GROUP_BY_NUMBER.get(parseHash().sg ?? initialGroup)!);
   const [motif, setMotif] = useState<MotifMode>(first.motif);
   const [wyckoff, setWyckoff] = useState<Vec3>(first.wyckoff);
   const [slice, setSlice] = useState<Slice>(first.slice);
@@ -45,20 +48,32 @@ export default function App() {
       const p = parseHash();
       setRoute(p.route);
       setElParam(p.el);
-      if (p.sg) setSgState(SPACE_GROUP_BY_NUMBER.get(p.sg)!);
+      if (p.sg || (!chosen.current && (p.route === 'atlas' || p.route === 'atlas3'))) {
+        chosen.current = true;
+        setSgState(SPACE_GROUP_BY_NUMBER.get(p.sg ?? 53)!);
+        setHoverOp(null);
+      }
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
 
+  useEffect(() => {
+    mountSuiteTheme();
+    const raf = requestAnimationFrame(() => mountSuiteTheme());
+    return () => cancelAnimationFrame(raf);
+  }, [route]);
+
   const setSg = (s: SpaceGroupEntry) => {
+    chosen.current = true;
     setSgState(s);
     setElParam(undefined);
     if (motif === 'bare') setMotif('chiral');
     setHoverOp(null);
   };
   const loadExample = (i: number) => {
+    chosen.current = true;
     const e = EXAMPLES[i];
     setSgState(SPACE_GROUP_BY_NUMBER.get(e.sg)!);
     setMotif(e.motif);
